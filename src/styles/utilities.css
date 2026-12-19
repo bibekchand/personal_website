@@ -1,0 +1,15 @@
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* Every main page section fills exactly one viewport page below the sticky header.
+   Used for full-page section stacking / parallax scroll animations. */
+@utility section-page {
+  height: calc(100vh - var(--header-height));
+  height: calc(100svh - var(--header-height));
+  scroll-margin-top: var(--header-height);
+}

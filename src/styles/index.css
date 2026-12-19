@@ -1,0 +1,304 @@
+@import "tailwindcss";
+@import "./utilities.css";
+@import "./fonts.css";
+
+:root {
+  /* Keep in sync with the compact Header component:
+     4px strip + content + 1px bottom border */
+  --header-height: 57px;
+  --section-height: calc(100svh - var(--header-height));
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-height: 61px;
+  }
+}
+
+@theme {
+  /* Colors — Between Worlds pigment palette */
+  --color-sindoor-red: #d92b4b;
+  --color-lotus-pink: #e24f8a;
+  --color-deep-indigo: #1d3e8a;
+  --color-antique-gold: #ebb83d;
+  --color-on-antique-gold: #1c160c;
+  --color-terracotta: #d96236;
+  --color-on-terracotta: #1c160c;
+  --color-sky-cerulean: #7cc9e8;
+  --color-on-sky-cerulean: #102536;
+  --color-botanical-green: #2a6b47;
+  --color-lokta-cream: #faf3e3;
+  --color-primary: #d92b4b;
+  --color-on-primary: #ffffff;
+  --color-secondary: #1d3e8a;
+  --color-on-secondary: #ffffff;
+  --color-tertiary: #2a6b47;
+  --color-on-tertiary: #ffffff;
+  --color-surface: #faf3e3;
+  --color-surface-container-low: #fffbf2;
+  --color-surface-container: #f2e8d2;
+  --color-surface-container-high: #e6dac0;
+  --color-on-surface: #1c160c;
+  --color-on-surface-variant: #4a4132;
+  --color-outline: #7a6f5d;
+  --color-outline-variant: #d4c8b0;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* Typography */
+  --font-display: "Baskervville", sans-serif;
+  --font-headline: "Baskervville", sans-serif;
+  --font-title: "Recursive", sans-serif;
+  --font-body: "Recursive", sans-serif;
+  --font-label: "Spline Sans Mono", sans-serif;
+  --font-nav-indic: "Samarkan", "Laila", "Noto Sans Devanagari", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Recursive", sans-serif;
+  --font-laila: "Laila", "Noto Sans Devanagari", sans-serif;
+
+  /* Type scale */
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 76px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-display-md: 52px;
+  --text-display-md--line-height: 56px;
+  --text-display-md--letter-spacing: -1px;
+  --text-display-md--font-weight: 400;
+
+  --text-display-md-mobile: 30px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: -0.5px;
+  --text-display-md-mobile--font-weight: 400;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 400;
+
+  --text-headline-md: 30px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 400;
+
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: -0.2px;
+  --text-headline-sm--font-weight: 500;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 500;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.6px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.5px;
+  --text-label-md--font-weight: 400;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.8px;
+  --text-label-sm--font-weight: 400;
+
+  /* Editorial spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 48px;
+
+  /* Architectural corners */
+  --radius: 2px;
+  --radius-sm: 0px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 320ms;
+  --transition-duration-surface-exit: 200ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis runs the scroll loop itself; keep native smooth scrolling from
+     competing with its per-frame scroll writes. */
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Samarkan renders best with its natural weight */
+.font-nav-indic {
+  font-weight: 400;
+}
+
+.shirorekha {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* SplitText wrappers for the musical hero headline */
+.hero-word {
+  display: inline-block;
+}
+
+.hero-char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* Sound hint: hidden until the hero field is hovered/focused on pointer devices,
+   always visible when sound is on or on touch devices. */
+.hero-sound-toggle {
+  opacity: 1;
+  transition: opacity 120ms ease;
+}
+
+@media (hover: hover) {
+  .hero-sound-toggle[data-enabled='false'] {
+    opacity: 0;
+  }
+
+  .hero-field:hover .hero-sound-toggle[data-enabled='false'],
+  .hero-field:focus-within .hero-sound-toggle[data-enabled='false'],
+  .hero-sound-toggle[data-enabled='false']:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* After tapping to stop, keep the hint hidden until the headline text is hovered again. */
+.hero-sound-toggle[data-suppressed='true'][data-enabled='false'],
+.hero-field:hover .hero-sound-toggle[data-suppressed='true'][data-enabled='false'],
+.hero-field:focus-within .hero-sound-toggle[data-suppressed='true'][data-enabled='false'],
+.hero-sound-toggle[data-suppressed='true'][data-enabled='false']:focus-visible {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sound-toggle {
+    transition: none;
+  }
+}
+
+/* Scroll-stacked pages: each ScenePanel sticks directly below the header;
+   later pages carry a higher z-index so they slide over earlier ones. */
+.scene-panel {
+  position: sticky;
+  top: var(--header-height);
+}
+
+/* Depth parallax driven by ScenePanel's --scene-progress
+   (-1 entering, 0 stuck, 1 being covered by the next page). */
+.scene-parallax {
+  transform: translate3d(
+    0,
+    calc(var(--scene-progress, 0) * var(--parallax-range, -56px)),
+    0
+  );
+  will-change: transform;
+}
+
+/* Inner-image parallax for framed plates: the frame stays put while the
+   artwork drifts a little inside it. The scale keeps edges covered. */
+.scene-parallax-image {
+  transform: translate3d(
+      0,
+      calc(var(--scene-progress, 0) * var(--parallax-range, -8px)),
+      0
+    )
+    scale(var(--parallax-scale, 1.14));
+  will-change: transform;
+}
+
+/* Subtle Lokta paper fiber grain overlay using pure SVG fractalNoise */
+.lokta-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Ornamental SVG stroke draw animation */
+@keyframes traceLine {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-trace {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: traceLine 1.4s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .svg-trace {
+    animation: none;
+  }
+
+  .scene-parallax,
+  .scene-parallax-image {
+    transform: none;
+    will-change: auto;
+  }
+}

@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibek Chand — Between Worlds</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sindoor-red': '#D92B4B',
+        'deep-indigo': '#1D3E8A',
+        'antique-gold': '#EBB83D',
+        'on-antique-gold': '#1C160C',
+        'terracotta': '#D96236',
+        'on-terracotta': '#1C160C',
+        'sky-cerulean': '#7CC9E8',
+        'on-sky-cerulean': '#102536',
+        'botanical-green': '#2A6B47',
+        'lokta-cream': '#FAF3E3',
+        'primary': '#D92B4B',
+        'on-primary': '#FFFFFF',
+        'secondary': '#1D3E8A',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#2A6B47',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FAF3E3',
+        'surface-container-low': '#FFFBF2',
+        'surface-container': '#F2E8D2',
+        'surface-container-high': '#E6DAC0',
+        'on-surface': '#1C160C',
+        'on-surface-variant': '#4A4132',
+        'outline': '#7A6F5D',
+        'outline-variant': '#D4C8B0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '0px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Baskervville"', 'sans-serif'],
+        'headline': ['"Baskervville"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['52px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-md-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Laila:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @font-face {
+      font-family: "Samarkan";
+      src: url("data:font/ttf;base64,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") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    .font-devanagari { font-family: "Noto Sans Devanagari", "Recursive", sans-serif; }
+    .font-nav-indic { font-family: "Samarkan", "Laila", "Noto Sans Devanagari", sans-serif; font-weight: 400; }
+    .shirorekha {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    /* Subtle Lokta paper fiber grain overlay using pure SVG fractalNoise */
+    .lokta-grain {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* Ornamental SVG stroke draw animation */
+    @keyframes traceLine {
+      from { stroke-dashoffset: 320; }
+      to { stroke-dashoffset: 0; }
+    }
+    .svg-trace {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 0;
+      animation: traceLine 1.4s cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .svg-trace { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased lokta-grain">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Archival Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-on-surface">
+      <!-- Vibrant Pigment Strip -->
+      <div class="h-1.5 w-full grid grid-cols-5" aria-hidden="true">
+        <div class="bg-primary"></div>
+        <div class="bg-sky-cerulean"></div>
+        <div class="bg-antique-gold"></div>
+        <div class="bg-secondary"></div>
+        <div class="bg-terracotta"></div>
+      </div>
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#hero" aria-label="Bibek Chand — Home" class="flex items-center group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnKdxCP-7m7WKyeUdsXDaJ7kI6eVVXmmrfxrnakTdh7CAiAq5Hkzx_y32vgLaXG1DcXLV5ixHdjJTu06Eemb6hO--pSANAZzpy487flSnxmToeAQAl-rzIKCTvjgmogREOX6kziVKZMOKEfrK5cVrJgN-YXfTtdHdzhOkh_NcnBti6UWCwGmQOD2yzqM-x3WysaFRPTEBa5wxKqucjJMXOFquE1gjTr-8zXAiID3M0qQd0CFXpvO1m20Y8MyF4" alt="Bibek Chand" class="h-12 md:h-14 w-auto object-contain mix-blend-multiply">
+        </a>
+
+        <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#about" class="font-nav-indic text-headline-sm tracking-normal text-on-surface hover:text-primary transition-colors duration-state-change inline-flex items-baseline gap-1.5" data-design-text-token="headline-sm">
+            <span class="text-secondary" style="font-family: &#39;Laila&#39;, &#39;Noto Sans Devanagari&#39;, sans-serif;">०२.</span>
+            <span class="shirorekha lowercase">about</span>
+          </a>
+          <a href="#explorations" class="font-nav-indic text-headline-sm tracking-normal text-on-surface hover:text-primary transition-colors duration-state-change inline-flex items-baseline gap-1.5" data-design-text-token="headline-sm">
+            <span class="text-secondary" style="font-family: &#39;Laila&#39;, &#39;Noto Sans Devanagari&#39;, sans-serif;">०३.</span>
+            <span class="shirorekha lowercase">explorations</span>
+          </a>
+          <a href="#marginalia" class="font-nav-indic text-headline-sm tracking-normal text-on-surface hover:text-primary transition-colors duration-state-change inline-flex items-baseline gap-1.5" data-design-text-token="headline-sm">
+            <span class="text-secondary" style="font-family: &#39;Laila&#39;, &#39;Noto Sans Devanagari&#39;, sans-serif;">०४.</span>
+            <span class="shirorekha lowercase">marginalia</span>
+          </a>
+          <a href="#contact" class="font-nav-indic text-headline-sm tracking-normal text-on-surface hover:text-primary transition-colors duration-state-change inline-flex items-baseline gap-1.5" data-design-text-token="headline-sm">
+            <span class="text-secondary" style="font-family: &#39;Laila&#39;, &#39;Noto Sans Devanagari&#39;, sans-serif;">०५.</span>
+            <span class="shirorekha lowercase">contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-sm bg-sky-cerulean text-on-sky-cerulean px-gutter-sm py-gutter-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            <span>Bardiya, Nepal</span>
+          </span>
+          <a href="#contact" class="md:hidden font-label text-label-md bg-primary text-on-primary uppercase px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="label-md">Connect</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 01: HERO — BROADSHEET / ART-ZINE COVER -->
+      <section id="hero" class="relative border-b border-on-surface overflow-hidden">
+        <!-- Faint Thangka / Paubha Ornamental Pattern Watermark -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.10] mix-blend-multiply bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCOm5Ix9Jc8Nsx0KHHjCKOVe0791pHeK1hG-IqUEW2t6JeeKwXHkmhRKo77zMJgPYyIAeAZ8kosjX-Xz8y9JkUT69JYCUK846yfgYyckEPidYTUwUyy9zveXGamKQb2iVkIRNvf71jOaNHSRFHxl8_46D8yaIeebwhlAtLj83zqynIKgtxsZ03K1g7URrA_v8wKeHlGwxSYSX7TJPJfExWUELfd70sw74mghoaIpZO_H9hO4r9VnLtyFrmlVbe0MEbywA&#39;); background-size: 720px auto;"></div>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+          <!-- Top Editorial Masthead Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-xl border-b border-on-surface">
+            <span class="font-label text-label-md bg-antique-gold text-on-antique-gold px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-md">NEPAL / DIGITAL ARCHIVE</span>
+            <span class="font-devanagari text-body-md text-secondary font-medium" lang="ne">अन्तर्द्वन्द्व र अन्वेषण</span>
+          </div>
+
+          <!-- Asymmetrical Poster Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <!-- Left Vertical Spine + Oversized Typography -->
+            <div class="lg:col-span-8 flex gap-gutter-md md:gap-gutter-xl items-stretch">
+              <!-- Vertical Spine Annotation (Desktop) -->
+              <div class="hidden sm:flex flex-col items-center justify-between py-gutter-xs border-r-2 border-primary pr-gutter-md shrink-0">
+                <span class="font-label text-label-sm text-secondary uppercase tracking-widest" style="writing-mode: vertical-rl; transform: rotate(180deg);" data-design-text-token="label-sm">KATHMANDU</span>
+                <span class="w-1 flex-1 bg-antique-gold my-gutter-md" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-secondary uppercase tabular-nums" style="writing-mode: vertical-rl; transform: rotate(180deg);" data-design-text-token="label-sm">VOL. IV</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-lg flex-1">
+                <p class="font-label text-label-lg text-secondary uppercase tracking-widest" data-design-text-token="label-lg">BIBEK CHAND.</p>
+
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                  Between where<br>
+                  I come from <span class="italic text-primary">and</span><br>
+                  where I want to go.
+                </h1>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end pt-gutter-md border-t border-on-surface">
+                  <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="sm:col-span-8 font-body text-body-lg text-on-surface-variant text-pretty">
+                    Building things. Questioning things. Exploring everything in between.
+                  </p>
+                  <div class="sm:col-span-4 flex sm:justify-end">
+                    <a href="#explorations" class="inline-flex items-center gap-gutter-xs font-label text-label-lg bg-primary text-on-primary hover:bg-secondary hover:text-on-secondary px-gutter-md py-gutter-sm uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      <span>Enter Archive</span>
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">south_east</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Contemporary Nepali Paubha + Architectural Graphic Plate -->
+            <div class="lg:col-span-4 flex flex-col items-center lg:items-end gap-gutter-sm">
+              <div class="w-full max-w-sm aspect-square overflow-hidden border-2 border-on-surface bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCl-PH39h_l64ef7_t89lXV352YAkhPQ1_ocE10l7i_QpwhSLZLw2-v-5c3z-x24jEgENsnHos9_t197GdI1lyeY06H1NQdHPBtmoka3YEY0XQ4AzNrQWOhRFgezWOqsfWmkIaGv33zB3RNWexPqQoHj_YdUUJJkwhg9yPVa8Wazsq9gNQH3Fq59jXm72_rWQz6OsqaKe_5AmvKji7ZJs2qo-hzAVr8OHP0c-WXew6C3UyaNM8cmLFameY5gw" alt="Contemporary Nepali graphic print blending Paubha mandala geometry, Dhaka weave, pagoda silhouettes, and botanical motifs" class="w-full h-full object-cover">
+              </div>
+              <div class="w-full max-w-sm flex items-center justify-between border-t border-on-surface pt-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">FIG 01 · PAUBHA / DHAKA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: ABOUT — THE PERSON BEHIND THE WORK (Deep Indigo Editorial Band) -->
+      <section id="about" class="relative overflow-hidden bg-secondary text-on-secondary border-b border-on-surface">
+        <!-- Faint Thangka Ornamental Pattern Background -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.12] invert mix-blend-screen bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCOm5Ix9Jc8Nsx0KHHjCKOVe0791pHeK1hG-IqUEW2t6JeeKwXHkmhRKo77zMJgPYyIAeAZ8kosjX-Xz8y9JkUT69JYCUK846yfgYyckEPidYTUwUyy9zveXGamKQb2iVkIRNvf71jOaNHSRFHxl8_46D8yaIeebwhlAtLj83zqynIKgtxsZ03K1g7URrA_v8wKeHlGwxSYSX7TJPJfExWUELfd70sw74mghoaIpZO_H9hO4r9VnLtyFrmlVbe0MEbywA&#39;); background-size: 720px auto;"></div>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-sky-cerulean/40">
+            <span class="font-label text-label-lg bg-antique-gold text-on-antique-gold px-gutter-sm py-gutter-xs uppercase tabular-nums" data-design-text-token="label-lg">02 / THE PERSON BEHIND THE WORK</span>
+            <span class="font-devanagari text-body-md text-lokta-cream font-medium" lang="ne">जिज्ञासा र सिर्जना</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Visual Plate (Contemporary Paubha Artwork) -->
+            <div class="lg:col-span-5">
+              <figure class="flex flex-col gap-gutter-sm">
+                <div class="aspect-[3/2] overflow-hidden border-2 border-sky-cerulean bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNX4FXvH3pwz7ZKQPu7mntFbr95ziqZECtK1ul-98-osh9USwjQWCHrkUpw56-Na8hCqsJTNYNMj5xlE5ZWxzDccBbWLafngP0ll62IMqpkvPqGfQotHui9caNR4j-BgIheZmigePkIE0kqa9RyIoqwjmORV8wbzWQITxu-6oqLs43_S7fBldAis-7_dSCAHtdmDiph115JKBShxU8zSsjmgTqnc0IzJX5PYUTcVfAb13yWq4vyGMklVc" alt="Contemporary Nepali Paubha painting with cobalt blue, sindoor red, and emerald figures amidst swirling ribbons and butterflies" class="w-full h-full object-cover">
+                </div>
+                <figcaption class="pt-gutter-xs flex items-center justify-between border-t border-sky-cerulean/40">
+                  <span class="font-label text-label-sm text-lokta-cream uppercase" data-design-text-token="label-sm">FIG 02 · CONTEMPORARY PAUBHA</span>
+                  <span class="font-label text-label-sm text-lokta-cream uppercase tabular-nums" data-design-text-token="label-sm">ECE / SWE</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Editorial Essay -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-lokta-cream text-balance" data-design-text-token="display-md">
+                Somewhere between <span class="italic text-antique-gold">curiosity</span> and creation.
+              </h2>
+
+              <p class="font-body text-body-lg text-lokta-cream max-w-prose text-pretty" data-design-text-token="body-lg">
+                Trained in electronics and communication engineering, I now build web systems, mobile tools, and applied AI—carrying a hardware respect for constraints and a curiosity for how Nepali visual mathematics meets contemporary software.
+              </p>
+
+              <!-- 3-Column Quiet Pillars (Vibrant color-coded top rules) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pt-gutter-lg">
+                <div class="border-t-2 border-primary pt-gutter-sm">
+                  <span class="block font-label text-label-sm text-on-secondary uppercase mb-gutter-xs" data-design-text-token="label-sm">Physical</span>
+                  <p class="font-body text-body-sm text-lokta-cream" data-design-text-token="body-sm">Telemetry, PCBs &amp; RF.</p>
+                </div>
+                <div class="border-t-2 border-sky-cerulean pt-gutter-sm">
+                  <span class="block font-label text-label-sm text-on-secondary uppercase mb-gutter-xs" data-design-text-token="label-sm">Digital</span>
+                  <p class="font-body text-body-sm text-lokta-cream" data-design-text-token="body-sm">Backends, iOS &amp; AI.</p>
+                </div>
+                <div class="border-t-2 border-antique-gold pt-gutter-sm">
+                  <span class="block font-label text-label-sm text-on-secondary uppercase mb-gutter-xs" data-design-text-token="label-sm">In Between</span>
+                  <p class="font-body text-body-sm text-lokta-cream" data-design-text-token="body-sm">Typography, shaders &amp; notes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: SELECTED EXPLORATIONS -->
+      <section id="explorations" class="border-b border-on-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div>
+              <span class="inline-block font-label text-label-lg bg-sky-cerulean text-on-sky-cerulean px-gutter-sm py-gutter-xs uppercase mb-gutter-sm" data-design-text-token="label-lg">03 / SELECTED EXPLORATIONS</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+                Curated artifacts &amp; case studies
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Hardware, software, and open-ended research.
+            </p>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div role="tablist" aria-label="Exploration disciplines" class="flex flex-wrap items-center gap-gutter-lg border-b border-on-surface mb-gutter-xl">
+              <button role="tab" id="tab-all" data-filter="all" aria-selected="true" tabindex="0" class="exploration-tab py-gutter-sm border-b-2 border-secondary text-secondary font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">All (06)</span>
+              </button>
+              <button role="tab" id="tab-hardware" data-filter="hardware" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Hardware &amp; Electronics</span>
+              </button>
+              <button role="tab" id="tab-software" data-filter="software" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Software &amp; Systems</span>
+              </button>
+              <button role="tab" id="tab-research" data-filter="research" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Research &amp; Experiments</span>
+              </button>
+            </div>
+
+            <!-- Unboxed Editorial Exhibition Spread + Archival Index -->
+            <div id="exploration-grid" class="flex flex-col gap-gutter-xl">
+
+              <!-- Featured Plate 01: Hardware (Asymmetrical 12-col Editorial Spread) -->
+              <article data-category="hardware" data-case-id="lora-mesh" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center pb-gutter-xl border-b border-on-surface">
+                <div class="lg:col-span-7 overflow-hidden border-2 border-primary bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuEN1lqpouOKimVF-HTZZBwNHZAwrPaqHjr1rk2a3YLJP1PErizLfYKZGEi9ggU3-gdWVX1T34eTfJ327K1SPUr2-QzW-yQ4aelB5Vibn3U5ZdOTLY9ZznROsMmkMTAQTrvDZJfc8fnul0pEd4CCvj73zqfK053NrFF0f5ygAdOdZGAllVpCVkx5VUIqm97YHh-KDlCng7US5Ja5vIoSepka-C_e_XRDb1cMpWFAWLgD-ahPFS82ojaS-oxr-q" alt="Custom indigo and gold LoRa telemetry PCB on Lokta paper" class="w-full aspect-[16/10] object-cover">
+                </div>
+                <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pl-gutter-lg">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                    <span class="font-label text-label-sm bg-terracotta text-on-terracotta px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">01 · HARDWARE &amp; ELECTRONICS</span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
+                  </div>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Himalayan LoRa Telemetry</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Solar sub-GHz sensor nodes relaying ridgeline microclimate and moisture data without cellular coverage.
+                  </p>
+                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">STM32 · SX1262 · PCB</span>
+                    <button type="button" data-open-case="lora-mesh" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-antique-gold text-on-antique-gold hover:bg-primary hover:text-on-primary px-gutter-md py-gutter-xs uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Featured Plates 02 & 03: Two-Column Unboxed Editorial Plates -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl pb-gutter-xl border-b border-on-surface">
+                <article data-category="software" data-case-id="devanagari-engine" class="exploration-card flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-md">
+                    <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                      <span class="font-label text-label-sm bg-secondary text-on-secondary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">02 · SOFTWARE &amp; SYSTEMS</span>
+                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                    </div>
+                    <div class="overflow-hidden border-2 border-secondary bg-surface-container">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZOBps7GPZUP9ZYVrAt6FgnV3Zd95sewUNbA27VfzEKoJkeF5Xu8P3QiMIr-eE2dPptqRt8rPsRIWhh3Fxdkmesw0RBa3DSXKM_EiQGIY8FTp-LsiZ7L4Day57_v8sPgZQZmlNEzloT-t102e8dhTOXpocHmmGbTmG8Wh6AUYnYYaEIdGrT6OvNSZJh4eNYktCCu15-PPJ8aauUAkKmbi-2E2-BndFs5WpFwYPKydBQ4Ahqxj6Y8sWJDYDw3BG" alt="Algorithmic Devanagari typography study in indigo and sindoor red" class="w-full aspect-[4/3] object-cover">
+                    </div>
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Devanagari Glyph Engine</h3>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Browser-native shaping and Bezier interpolation exploring woodblock proportions for Nepali conjuncts.
+                    </p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">WEBGL · RUST WASM</span>
+                    <button type="button" data-open-case="devanagari-engine" class="font-label text-label-lg text-secondary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </article>
+
+                <article data-category="research" data-case-id="dhaka-polyrhythm" class="exploration-card flex flex-col justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-md">
+                    <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                      <span class="font-label text-label-sm bg-tertiary text-on-tertiary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">03 · RESEARCH &amp; EXPERIMENTS</span>
+                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
+                    </div>
+                    <div class="overflow-hidden border-2 border-tertiary bg-surface-container">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHkYCUdbWAZgcu1Kk5sEcpwxNmFasUWRALQKQS42iHg3SO0m__l_U_WO-HMpJ-tWpvLB_dBib-PPI9QKDRtEMcUOtihMfAHJlUI9noNC48HoBz3L3AhhHa9euCtDuPcsUgkXiWiaO5MmFblVDLoYEgVZx0ht7Y7QfMlTdlfu7o1P-3sOZNqrzZjPTsovgzk5EbNt35qUdUCcecR75IwclRfME0i9mBg9VmhnMGCcY_SyHvrJev7UrZdFqFgnKK" alt="Dhaka geometric textile swatch beside printed oscilloscope waveform on Lokta paper" class="w-full aspect-[4/3] object-cover">
+                    </div>
+                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dhaka Weave Polyrhythm</h3>
+                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                      Translating Palpali Dhaka warp-and-weft matrices into generative Euclidean synthesizer rhythms.
+                    </p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">WEBAUDIO · DSP</span>
+                    <button type="button" data-open-case="dhaka-polyrhythm" class="font-label text-label-lg text-tertiary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Archival Index Rows (04–06): Raw Swiss Broadsheet List -->
+              <div class="divide-y divide-outline-variant border-b border-on-surface">
+                <article data-category="software" data-case-id="fieldnote-ios" class="exploration-card grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center py-gutter-lg hover:bg-sky-cerulean/20 px-gutter-sm transition-colors duration-state-change">
+                  <span class="md:col-span-2 font-label text-label-sm text-secondary uppercase tabular-nums" data-design-text-token="label-sm">04 · SOFTWARE</span>
+                  <h3 class="md:col-span-4 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">FieldNote — Offline Voice &amp; Sketch</h3>
+                  <p class="md:col-span-4 font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">SwiftUI + on-device Whisper iOS notebook for field sketches without cloud dependency.</p>
+                  <div class="md:col-span-2 flex md:justify-end">
+                    <button type="button" data-open-case="fieldnote-ios" class="font-label text-label-lg text-secondary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </article>
+
+                <article data-category="hardware" data-case-id="tactile-synth" class="exploration-card grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center py-gutter-lg hover:bg-antique-gold/25 px-gutter-sm transition-colors duration-state-change">
+                  <span class="md:col-span-2 font-label text-label-sm text-on-surface uppercase tabular-nums" data-design-text-token="label-sm">05 · HARDWARE</span>
+                  <h3 class="md:col-span-4 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Brass-Touch Capacitive Resonator</h3>
+                  <p class="md:col-span-4 font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Etched brass &amp; FR4 instrument translating finger pressure into analog filter sweeps.</p>
+                  <div class="md:col-span-2 flex md:justify-end">
+                    <button type="button" data-open-case="tactile-synth" class="font-label text-label-lg text-secondary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </article>
+
+                <article data-category="research" data-case-id="transit-graph" class="exploration-card grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center py-gutter-lg hover:bg-terracotta/15 px-gutter-sm transition-colors duration-state-change">
+                  <span class="md:col-span-2 font-label text-label-sm text-tertiary uppercase tabular-nums" data-design-text-token="label-sm">06 · RESEARCH</span>
+                  <h3 class="md:col-span-4 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Kathmandu Informal Transit Graph</h3>
+                  <p class="md:col-span-4 font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Inferring micro-bus &amp; tempo route topologies from sparse GPS traces and landmarks.</p>
+                  <div class="md:col-span-2 flex md:justify-end">
+                    <button type="button" data-open-case="transit-graph" class="font-label text-label-lg text-tertiary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: MARGINALIA — THOUGHTS AND OBSERVATIONS (Sindoor Crimson Banner + Cream Journal) -->
+      <section id="marginalia" class="border-b border-on-surface">
+        <!-- Bold Sindoor Crimson Editorial Header Band -->
+        <div class="bg-primary text-on-primary border-b-4 border-sky-cerulean">
+          <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div>
+              <span class="inline-block font-label text-label-lg bg-antique-gold text-on-antique-gold px-gutter-sm py-gutter-xs uppercase mb-gutter-sm" data-design-text-token="label-lg">04 / MARGINALIA</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-on-primary text-balance" data-design-text-token="display-md">
+                Thoughts, notes &amp; incomplete essays
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-primary max-w-md text-pretty" data-design-text-token="body-md">
+              Notes on engineering craft, visual culture, and quiet observations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Expandable Journal Entries -->
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+          <!-- COMPONENT: accordion-group -->
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="border-t border-on-surface divide-y divide-outline-variant">
+            <details class="group">
+              <summary class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-sm py-gutter-lg px-gutter-sm cursor-pointer list-none hover:bg-antique-gold/20 transition-colors duration-state-change">
+                <span class="md:col-span-2 font-label text-label-sm text-secondary uppercase tabular-nums" data-design-text-token="label-sm">2026.11 · ESSAY</span>
+                <span class="md:col-span-9 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">On incomplete systems and handmade Lokta paper</span>
+                <span class="md:col-span-1 flex items-center justify-end">
+                  <span class="material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </span>
+              </summary>
+              <div class="grid grid-cols-1 md:grid-cols-12 pb-gutter-lg px-gutter-sm">
+                <div class="md:col-start-3 md:col-span-8">
+                  <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                    Modern software prides itself on appearing finished. Yet enduring artifacts—a sheet of Lokta paper, a carved lintel in Patan—carry their tool marks openly. Tools with room for grain and margin notes become places you can think in.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-sm py-gutter-lg px-gutter-sm cursor-pointer list-none hover:bg-sky-cerulean/20 transition-colors duration-state-change">
+                <span class="md:col-span-2 font-label text-label-sm text-secondary uppercase tabular-nums" data-design-text-token="label-sm">2026.08 · TECH NOTE</span>
+                <span class="md:col-span-9 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Why small microcontrollers still teach us about backend architecture</span>
+                <span class="md:col-span-1 flex items-center justify-end">
+                  <span class="material-symbols-outlined text-title-lg text-secondary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </span>
+              </summary>
+              <div class="grid grid-cols-1 md:grid-cols-12 pb-gutter-lg px-gutter-sm">
+                <div class="md:col-start-3 md:col-span-8">
+                  <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                    With 64 KB of RAM and a flaky radio, every allocation has a physical battery cost. Bringing that parsimony to distributed APIs—bounded queues, deterministic state, honest backpressure—eliminates whole classes of cloud complexity.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-sm py-gutter-lg px-gutter-sm cursor-pointer list-none hover:bg-terracotta/15 transition-colors duration-state-change">
+                <span class="md:col-span-2 font-label text-label-sm text-tertiary uppercase tabular-nums" data-design-text-token="label-sm">2026.04 · OBSERVATION</span>
+                <span class="md:col-span-9 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ankhi Jhya lattice geometry as a modular layout grid</span>
+                <span class="md:col-span-1 flex items-center justify-end">
+                  <span class="material-symbols-outlined text-title-lg text-tertiary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </span>
+              </summary>
+              <div class="grid grid-cols-1 md:grid-cols-12 pb-gutter-lg px-gutter-sm">
+                <div class="md:col-start-3 md:col-span-8">
+                  <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                    Newari carved windows filter courtyard light through nested wooden proportions without nails. Beside Swiss typographic grids, both solve the same problem: holding high visual density inside calm, breathable boundaries.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-sm py-gutter-lg px-gutter-sm cursor-pointer list-none hover:bg-antique-gold/20 transition-colors duration-state-change">
+                <span class="md:col-span-2 font-label text-label-sm text-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">2025.12 · REFLECTION</span>
+                <span class="md:col-span-9 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Translation as an engineering problem</span>
+                <span class="md:col-span-1 flex items-center justify-end">
+                  <span class="material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </span>
+              </summary>
+              <div class="grid grid-cols-1 md:grid-cols-12 pb-gutter-lg px-gutter-sm">
+                <div class="md:col-start-3 md:col-span-8">
+                  <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                    Every tool is an act of translation: voltage into bits, intent into queries, memory into form. Most bugs happen at the boundary where we pretend nothing was lost.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: CONTACT (Vibrant Sky Cerulean Editorial Spread) -->
+      <section id="contact" class="relative overflow-hidden bg-sky-cerulean text-on-sky-cerulean border-b border-on-surface">
+        <!-- Faint Thangka Ornamental Pattern Watermark -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.11] mix-blend-multiply bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCOm5Ix9Jc8Nsx0KHHjCKOVe0791pHeK1hG-IqUEW2t6JeeKwXHkmhRKo77zMJgPYyIAeAZ8kosjX-Xz8y9JkUT69JYCUK846yfgYyckEPidYTUwUyy9zveXGamKQb2iVkIRNvf71jOaNHSRFHxl8_46D8yaIeebwhlAtLj83zqynIKgtxsZ03K1g7URrA_v8wKeHlGwxSYSX7TJPJfExWUELfd70sw74mghoaIpZO_H9hO4r9VnLtyFrmlVbe0MEbywA&#39;); background-size: 720px auto;"></div>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <span class="inline-block self-start font-label text-label-lg bg-secondary text-on-secondary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-lg">05 / CONVERSATION</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-on-sky-cerulean text-balance" data-design-text-token="display-md">
+                There is always something more to understand.
+              </h2>
+              <p class="font-body text-body-lg text-on-sky-cerulean max-w-prose text-pretty" data-design-text-token="body-lg">
+                If something here resonates with you, I&#39;d be happy to have a conversation.
+              </p>
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col gap-gutter-sm border-t lg:border-t-0 lg:border-l-2 border-on-sky-cerulean pt-gutter-lg lg:pt-0 lg:pl-gutter-xl">
+              <a href="mailto:bibek@chand.np" class="flex items-center justify-between py-gutter-sm px-gutter-sm border-b border-on-sky-cerulean/30 text-on-sky-cerulean hover:bg-antique-gold hover:text-on-antique-gold transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Email</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">bibek@chand.np ↗</span>
+              </a>
+              <a href="https://github.com/bibekchand" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-gutter-sm px-gutter-sm border-b border-on-sky-cerulean/30 text-on-sky-cerulean hover:bg-antique-gold hover:text-on-antique-gold transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">GitHub</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">@bibekchand ↗</span>
+              </a>
+              <a href="https://linkedin.com/in/bibekchand" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-gutter-sm px-gutter-sm border-b border-on-sky-cerulean/30 text-on-sky-cerulean hover:bg-antique-gold hover:text-on-antique-gold transition-colors duration-state-change">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">LinkedIn</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">/in/bibekchand ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Editorial Colophon Footer -->
+    <footer class="bg-secondary text-on-secondary">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9P8EIF-HLXLTrowGouo37JtNhbRjkW7joWKavemZVONZ47daEAU0PnzADsJvlIlqbmcZyic4ErJpid60XRpwAv1rheMlmb8oGZf-gD4IsAxu3IHLdPCL9v9ATKGY14ymRYf9rbaDFRXcW_GFrCOZS6gkT6Tm4_z4sbQR-FWhIa238QEOWMc8a9VJKGeyIR6IGGZZLL4PePHaJ6pur0qAP2gopqa2C5r3mzDojvF3fnk56m1FE_JitO1fMgnX1Jw" alt="Bibek Chand" class="h-8 w-auto object-contain invert mix-blend-screen">
+          <span class="font-label text-label-sm text-lokta-cream uppercase" data-design-text-token="label-sm">— Between Worlds</span>
+        </div>
+        <span class="font-label text-label-sm text-sky-cerulean uppercase tabular-nums" data-design-text-token="label-sm">KATHMANDU · 2026 · DIGITAL ARCHIVE</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Case Study Inspection Modal (Progressive Disclosure for Dedicated Project Details) -->
+  <div id="case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="case-modal-title" class="fixed inset-0 z-50 bg-on-surface/70 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface border border-on-surface max-w-2xl w-full max-h-[921px] overflow-y-auto p-gutter-lg md:p-gutter-xl rounded-sm flex flex-col gap-gutter-lg" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div>
+          <span id="case-modal-meta" class="block font-label text-label-sm text-primary uppercase mb-gutter-xs" data-design-text-token="label-sm">CASE STUDY</span>
+          <h3 id="case-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Project Title</h3>
+        </div>
+        <button id="case-modal-close" type="button" aria-label="Close case study" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-low text-on-surface border border-outline rounded-sm hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="case-modal-body" class="flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Discipline Tab Filtering
+      var tabs = document.querySelectorAll('.exploration-tab');
+      var cards = document.querySelectorAll('.exploration-card');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            if (active) {
+              t.classList.add('border-secondary', 'text-secondary');
+              t.classList.remove('border-transparent', 'text-on-surface-variant');
+            } else {
+              t.classList.remove('border-secondary', 'text-secondary');
+              t.classList.add('border-transparent', 'text-on-surface-variant');
+            }
+          });
+
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Case Study Data & Modal
+      var caseStudies = {
+        'lora-mesh': {
+          meta: 'HW-01 · HARDWARE & ELECTRONICS',
+          title: 'Himalayan LoRa Telemetry',
+          problem: 'Rural hillside weather stations frequently lose cellular backhaul during monsoon months, leaving gaps in soil-moisture and rainfall data.',
+          approach: 'Designed a 4-layer solar-harvesting PCB pairing an STM32L0 microcontroller with an SX1262 sub-GHz transceiver and multi-hop time-slotted routing.',
+          decisions: 'Chose 868/915 MHz LoRa over satellite modems to keep bill-of-materials under $28 per node while achieving 14 km line-of-sight hops.',
+          outcome: 'Three prototype nodes maintained 99.2% packet delivery across a 90-day Kathmandu Valley ridge trial.'
+        },
+        'devanagari-engine': {
+          meta: 'SW-02 · SOFTWARE & SYSTEMS',
+          title: 'Devanagari Glyph Engine',
+          problem: 'Standard web font rasterizers often flatten subtle calligraphic stroke modulation in complex Devanagari conjunct ligatures.',
+          approach: 'Built a Rust-to-WebAssembly Bezier contour evaluator that interpolates stroke contrast and Shirorekha headline tension in real time.',
+          decisions: 'Used signed-distance-field rendering on WebGL2 so interactive typographic specimens scale smoothly at 60 fps.',
+          outcome: 'Published as an open typographic sandbox used by local Nepali type designers for proportion testing.'
+        },
+        'dhaka-polyrhythm': {
+          meta: 'RES-03 · RESEARCH & EXPERIMENTS',
+          title: 'Dhaka Weave Polyrhythm',
+          problem: 'Exploring whether traditional Palpali Dhaka textile diamond symmetries can serve as a musical notation system.',
+          approach: 'Encoded 16x16 loom draft matrices into WebAudio Euclidean step sequencers where warp threads map to pitch and weft density maps to velocity.',
+          decisions: 'Kept all synthesis client-side using AudioWorklets for sample-accurate timing without external DAW dependencies.',
+          outcome: 'Exhibited as an interactive browser instrument pairing visual weave patterns with live generative percussion.'
+        },
+        'fieldnote-ios': {
+          meta: 'SW-04 · SOFTWARE & SYSTEMS',
+          title: 'FieldNote — Offline Voice & Sketch Journal',
+          problem: 'Cloud-dependent note apps fail in mountain transit or field labs where connectivity is intermittent.',
+          approach: 'Built a native SwiftUI iOS app combining Apple Pencil vector ink with quantized on-device speech-to-text.',
+          decisions: 'Stored all notes in an encrypted local SQLite journal with deterministic CRDT sync when Wi-Fi returns.',
+          outcome: 'Daily driver for over 400 personal field notes and circuit sketches with zero cloud lock-in.'
+        },
+        'tactile-synth': {
+          meta: 'HW-05 · HARDWARE & ELECTRONICS',
+          title: 'Brass-Touch Capacitive Resonator',
+          problem: 'Plastic MIDI controllers lack physical intimacy and tactile feedback.',
+          approach: 'Etched exposed ENIG-gold and brass capacitive touch plates directly onto a custom PCB paired with an analog resonant filter.',
+          decisions: 'Used an RP2040 PIO state machine to sample capacitance at 2 kHz for expressive micro-pitch bends.',
+          outcome: 'Completed three hand-soldered hardware revisions used in ambient sound experiments.'
+        },
+        'transit-graph': {
+          meta: 'RES-06 · RESEARCH & EXPERIMENTS',
+          title: 'Kathmandu Informal Transit Graph',
+          problem: 'Micro-bus and electric tempo routes operate on unwritten local knowledge rather than published GTFS feeds.',
+          approach: 'Applied map-matching and hidden Markov inference to sparse volunteer GPS traces to reconstruct stop clusters and turn probabilities.',
+          decisions: 'Represented intersections as probabilistic landmark graphs rather than rigid timetable edges.',
+          outcome: 'Generated a clean, queryable route graph covering 18 major valley corridors.'
+        }
+      };
+
+      var modal = document.getElementById('case-modal');
+      var modalMeta = document.getElementById('case-modal-meta');
+      var modalTitle = document.getElementById('case-modal-title');
+      var modalBody = document.getElementById('case-modal-body');
+      var modalClose = document.getElementById('case-modal-close');
+
+      document.querySelectorAll('[data-open-case]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-open-case');
+          var data = caseStudies[id];
+          if (!data) return;
+          modalMeta.textContent = data.meta;
+          modalTitle.textContent = data.title;
+          modalBody.innerHTML =
+            '<div><h4 class="font-label text-label-md text-secondary uppercase mb-gutter-xs">01. Problem</h4><p class="font-body text-body-md text-on-surface-variant">' + data.problem + '</p></div>' +
+            '<div><h4 class="font-label text-label-md text-secondary uppercase mb-gutter-xs">02. Approach &amp; Implementation</h4><p class="font-body text-body-md text-on-surface-variant">' + data.approach + '</p></div>' +
+            '<div><h4 class="font-label text-label-md text-secondary uppercase mb-gutter-xs">03. Technical Decisions</h4><p class="font-body text-body-md text-on-surface-variant">' + data.decisions + '</p></div>' +
+            '<div class="bg-surface-container-low border border-outline-variant p-gutter-md rounded-sm"><h4 class="font-label text-label-md text-primary uppercase mb-gutter-xs">04. Outcome</h4><p class="font-body text-body-md text-on-surface">' + data.outcome + '</p></div>';
+          modal.removeAttribute('hidden');
+        });
+      });
+
+      modalClose.addEventListener('click', function () {
+        modal.setAttribute('hidden', '');
+      });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+
+</body></html>

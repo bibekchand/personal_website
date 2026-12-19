@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder image for the Devanagari Glyph Engine typography study">
+  <defs>
+    <pattern id="glyph-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#1D3E8A" stroke-opacity=".16" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#FAF3E3"/>
+  <rect width="800" height="600" fill="url(#glyph-grid)"/>
+  <rect x="44" y="44" width="712" height="512" fill="none" stroke="#1D3E8A" stroke-width="4"/>
+  <g fill="none" stroke="#1D3E8A" stroke-width="10" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M190 210h220M248 210v40c0 70 28 116 52 116s52-46 52-116v-40"/>
+    <path d="M190 210c0 86-14 152 58 156M410 210c0 86 14 152-58 156"/>
+    <path d="M512 170v196M512 170c62 0 88 24 88 58s-26 62-88 62" />
+  </g>
+  <g fill="none" stroke="#D92B4B" stroke-width="4">
+    <path d="M150 110h390"/>
+    <circle cx="540" cy="110" r="10" fill="#D92B4B" stroke="none"/>
+    <path d="M170 430h380M170 450h300M170 470h220"/>
+  </g>
+  <rect x="150" y="500" width="500" height="56" fill="#1D3E8A"/>
+  <text x="400" y="524" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="17" letter-spacing="2" fill="#FAF3E3">PLACEHOLDER · DEVANAGARI GLYPH STUDY</text>
+  <text x="400" y="546" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="12" letter-spacing="1.5" fill="#7CC9E8">REPLACE WITH /images/explorations_devanagari_glyphs.jpg</text>
+</svg>
