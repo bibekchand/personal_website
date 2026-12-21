@@ -10,7 +10,7 @@ export default function FooterColophon() {
           />
         </div>
         <span className="font-label text-label-sm text-sky-cerulean uppercase tabular-nums">
-          KATHMANDU · 2026 · DIGITAL ARCHIVE
+          CHAINPUR, BARDIYA · 2026 · DIGITAL ARCHIVE
         </span>
       </div>
     </footer>
