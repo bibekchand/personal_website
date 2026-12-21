@@ -8,9 +8,6 @@ export default function FooterColophon() {
             alt="Bibek Chand"
             className="h-9 w-auto object-contain brightness-0 invert"
           />
-          <span className="font-label text-label-sm text-lokta-cream uppercase">
-            — Between Worlds
-          </span>
         </div>
         <span className="font-label text-label-sm text-sky-cerulean uppercase tabular-nums">
           KATHMANDU · 2026 · DIGITAL ARCHIVE
