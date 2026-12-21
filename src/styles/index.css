@@ -190,6 +190,34 @@ a[class*="underline"] .reveal-word {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  /* Disable text selection globally (inherited through the whole page). */
+  html {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Keep form fields usable while text selection is disabled globally. */
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Hide scrollbars everywhere while keeping scroll behavior intact. */
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 /* Samarkan renders best with its natural weight */
