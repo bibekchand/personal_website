@@ -127,7 +127,7 @@ export default function AboutSection() {
                                         Hardware
                                     </span>
                                     <p className="font-body text-body-sm text-lokta-cream">
-                                        Write Microcontrollers, IoT &amp; Semiconductors.
+                                        Microcontrollers, IoT &amp; Semiconductors.
                                     </p>
                                 </TextReveal>
                                 <TextReveal
