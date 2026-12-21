@@ -2,6 +2,16 @@
 @import "./utilities.css";
 @import "./fonts.css";
 
+/* GSAP SplitText renders words as inline-block elements for y/transform
+   animation, which blocks text-decoration propagation from ancestor links.
+   Re-apply underline on split words so links remain visibly underlined. */
+a.underline .reveal-word,
+a[class*="underline"] .reveal-word {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: inherit;
+}
+
 :root {
   /* Keep in sync with the compact Header component:
      4px strip + content + 1px bottom border */
@@ -163,7 +173,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   /* Lenis runs the scroll loop itself; keep native smooth scrolling from
@@ -243,6 +253,16 @@
   top: var(--header-height);
 }
 
+/* Sections that should only stack on desktop keep natural flow/height below lg
+   so tall mobile layouts are not clipped by the viewport-sized panel. */
+@media (max-width: 1023.98px) {
+  .scene-panel-stack-lg {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+}
+
 /* Depth parallax driven by ScenePanel's --scene-progress
    (-1 entering, 0 stuck, 1 being covered by the next page). */
 .scene-parallax {
@@ -285,6 +305,13 @@
   stroke-dasharray: 320;
   stroke-dashoffset: 0;
   animation: traceLine 1.4s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

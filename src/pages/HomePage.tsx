@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AboutSection from '../components/AboutSection'
 import ContactSection from '../components/ContactSection'
 import ExplorationsSection from '../components/ExplorationsSection'
+import GallerySection from '../components/GallerySection'
 import HeroHeadline from '../components/HeroHeadline'
 import MarginaliaSection from '../components/MarginaliaSection'
 import ScenePanel from '../components/ScenePanel'
@@ -135,7 +136,7 @@ export default function HomePage() {
                                             delay={0.15}
                                             className="sm:col-span-8 font-body text-body-lg text-on-surface-variant text-pretty"
                                         >
-                                            Hi, I am Bibek Chand. I am from Chainpur, Bardiya. Did you like the website?. You want to say hello or just want to check out the page. You're welcome. Feel free to reach out via <a className="underline" href="mailto:bibekchand843@gmail.com">email</a>.
+                                            Hi, I am Bibek Chand. I am from Chainpur, Bardiya. I am a software developer from Nepal. Did you like the website? You want to say hello or just want to check out the page. You're welcome. Feel free to reach out via <a className="underline underline-offset-4" href="mailto:bibekchand843@gmail.com">email</a>.
                                         </TextReveal>
                                         <div className="sm:col-span-4 flex sm:justify-end">
                                             <a
@@ -180,6 +181,7 @@ export default function HomePage() {
             </ScenePanel>
             <AboutSection />
             <ExplorationsSection />
+            <GallerySection />
             <MarginaliaSection />
             <ContactSection />
         </>

@@ -122,10 +122,17 @@ const getTriggerScrollY = (element: HTMLElement, triggerStart: number) => {
     }
     documentTop =
       headerHeight + precedingHeight + getOffsetWithin(element, panel)
-    panelCap = Math.max(
-      0,
-      precedingHeight - window.innerHeight * PANEL_ENTRY_LEAD,
-    )
+    // Only sticky panels freeze at the header; taller auto-height sections
+    // scroll normally, so their children should trigger as they enter view.
+    if (
+      panel.classList.contains('scene-panel') &&
+      getComputedStyle(panel).position === 'sticky'
+    ) {
+      panelCap = Math.max(
+        0,
+        precedingHeight - window.innerHeight * PANEL_ENTRY_LEAD,
+      )
+    }
   } else {
     documentTop = getDocumentOffsetTop(element)
   }

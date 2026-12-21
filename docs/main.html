@@ -148,6 +148,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     @media (prefers-reduced-motion: reduce) {
       .svg-trace { animation: none; }
+      .thangka-motif-fleck { display: none !important; }
+    }
+
+    /* Sindoor-pink Thangka-patterned cursor states: Default, Hover Hand, Text I-Beam */
+    body,
+    body:active {
+      cursor: url("https://lh3.googleusercontent.com/aida/ALJJyrAC1OFsq293E1rlUhnq7W_r3NXGoO5aJNvzz9lhN7E4URsbZuvAZk9zMjbdSJf1Oh4y4tBemZlMfveLE2mFVUvlZl5wTAtHXrTTtJfPgmdUchKJJNZAnV8bRWjGTCGGiON6NC8Ua2IHNPbhLhkuyER18siyNPFE7IXuTNtOF3e2DdwDU257DQtYktZdqSZb6MnoLy2m3r0kOCKkt7wk1Mz2SVMjmzy_qIZQJEhiv_NOJg801sPNXga2hVTEKsmFAYw") 2 2, auto;
+    }
+    a, button, summary, [role="tab"], [data-case-study] {
+      cursor: url("https://lh3.googleusercontent.com/aida/ALJJyrBW_6qOp-uQOMmqj40VzmqnKmeHUE953TRjA9-45aCySUDbqZ71EFtTLO4woEUjnSWXh79x9ABnR1SYK2Py9ctglHTY5TqFxy80OlJ8_U8N3z2AF9nLm6zhwyO5Ft3Uiqh1Ui60OjE5uX1hwdVI2Hw_pNhjSa4Z8dqyLno77L_9RueQ5DaJD7W490_gyqfzfgi0TPT9DpXDL9GYTyiNSga81FwLjH29lQdTsqDAsZERrNvdCuHM23M9SltrcCsb3WJ-DzC3XA") 14 2, pointer;
+    }
+    p, h1, h2, h3, blockquote, input, textarea {
+      cursor: url("https://lh3.googleusercontent.com/aida/ALJJyrA9EGDkx0tquAPBf438v4obRIk1a41SpeJRvfw-JGLzNCOEqh0OC9hrvzB3M5m9_JT3mbfcesLRhEmqPadambk_Tz989oDX0OaSVRXzst4nCnngXjXzAcWMsIv9Q1fOczDmxg0R8NL2LmRWzdQk-HOm97rPJXRF0ebxCEg6vc1Gyd6pSLlx9kwOLJQ18C9mkHVhBzg7j-i4K1r-gs5GAHtesTFywHHYriJmMCux0OrbX2HM-WOK20Tb2fWDOgscif_yNX0rJw") 18 18, text;
+    }
+    @keyframes thangkaMotifFly {
+      0% { transform: translate(-50%, -50%) translate(0, 0) scale(0.7) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.05) rotate(var(--rot)); opacity: 0; }
+    }
+    .thangka-motif-fleck {
+      position: fixed;
+      pointer-events: none;
+      z-index: 61;
+      animation: thangkaMotifFly 480ms cubic-bezier(0.2, 0, 0, 1) forwards;
     }
   </style>
 </head>
@@ -166,8 +189,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="bg-terracotta"></div>
       </div>
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="#hero" aria-label="Bibek Chand — Home" class="flex items-center group">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnKdxCP-7m7WKyeUdsXDaJ7kI6eVVXmmrfxrnakTdh7CAiAq5Hkzx_y32vgLaXG1DcXLV5ixHdjJTu06Eemb6hO--pSANAZzpy487flSnxmToeAQAl-rzIKCTvjgmogREOX6kziVKZMOKEfrK5cVrJgN-YXfTtdHdzhOkh_NcnBti6UWCwGmQOD2yzqM-x3WysaFRPTEBa5wxKqucjJMXOFquE1gjTr-8zXAiID3M0qQd0CFXpvO1m20Y8MyF4" alt="Bibek Chand" class="h-12 md:h-14 w-auto object-contain mix-blend-multiply">
+        <a href="#hero" aria-label="Bibek Chand — Home" class="flex items-center gap-gutter-xs md:gap-gutter-sm group shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBeCLXzDOuExeC5EIIgQvqQqJMfnyc4zkrROmGzj7b4-HIAN0FNT5Ea3ZHmewppDj0sJabHtdyWqRZqTp6PaMrhEwaA7sbeEAUDfu329qZiNS-Yk4IBDoJ6G7iqsilG1QPVH55dWKmXx8rhyZX4o3vgjsjWgi1Nuxvecvd1DzyV9G56el9O48TFNu80uKQBBX4OBuhXR7pzcEsqVJu-VK0-Lvc-94-gBKHTPhGxurkC94FmHwXqOohfSj0" alt class="h-12 md:h-14 w-auto object-contain shrink-0">
+          <span class="font-display text-title-md md:text-title-lg tracking-widest text-on-surface uppercase whitespace-nowrap group-hover:text-primary transition-colors duration-state-change">Bibek Chand</span>
         </a>
 
         <nav aria-label="Primary sections" class="hidden md:flex items-center gap-gutter-xl">
@@ -204,7 +228,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 01: HERO — BROADSHEET / ART-ZINE COVER -->
       <section id="hero" class="relative border-b border-on-surface overflow-hidden">
         <!-- Faint Thangka / Paubha Ornamental Pattern Watermark -->
-        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.10] mix-blend-multiply bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCOm5Ix9Jc8Nsx0KHHjCKOVe0791pHeK1hG-IqUEW2t6JeeKwXHkmhRKo77zMJgPYyIAeAZ8kosjX-Xz8y9JkUT69JYCUK846yfgYyckEPidYTUwUyy9zveXGamKQb2iVkIRNvf71jOaNHSRFHxl8_46D8yaIeebwhlAtLj83zqynIKgtxsZ03K1g7URrA_v8wKeHlGwxSYSX7TJPJfExWUELfd70sw74mghoaIpZO_H9hO4r9VnLtyFrmlVbe0MEbywA&#39;); background-size: 720px auto;"></div>
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.10] mix-blend-multiply bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBMuotn6hAGUaFByqDCrBzCDOQvQg4ujbrADH2TJ19jdZ-kTp66CC0t_TLgjjgbzwUasNZELh4yfrIIy5g_jXCdSjyf5Om7yA2wGvyyoIGcKwcbz6edMSyHv04LLernEJHQGv7WRCH15t6wttRvzfKPIJawwM4cYKLtR1WQoQKOm4_e-jz_cCnJlasRR8H6iYfqZlZ6Vvn0Hj7hxDhIRCvEZJwACmYn0_fn-YxLAjk4ffER20-7NAhMyY7YQwfe5J8toA&#39;); background-size: 720px auto;"></div>
         <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
           <!-- Top Editorial Masthead Strip -->
           <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-xl border-b border-on-surface">
@@ -249,7 +273,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Right Column: Contemporary Nepali Paubha + Architectural Graphic Plate -->
             <div class="lg:col-span-4 flex flex-col items-center lg:items-end gap-gutter-sm">
               <div class="w-full max-w-sm aspect-square overflow-hidden border-2 border-on-surface bg-surface-container">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCl-PH39h_l64ef7_t89lXV352YAkhPQ1_ocE10l7i_QpwhSLZLw2-v-5c3z-x24jEgENsnHos9_t197GdI1lyeY06H1NQdHPBtmoka3YEY0XQ4AzNrQWOhRFgezWOqsfWmkIaGv33zB3RNWexPqQoHj_YdUUJJkwhg9yPVa8Wazsq9gNQH3Fq59jXm72_rWQz6OsqaKe_5AmvKji7ZJs2qo-hzAVr8OHP0c-WXew6C3UyaNM8cmLFameY5gw" alt="Contemporary Nepali graphic print blending Paubha mandala geometry, Dhaka weave, pagoda silhouettes, and botanical motifs" class="w-full h-full object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmXNEPXLts2_t730oxcbOHkxIADdOaqpqBBBuGPC7f6JeyXRxm9lzPOn-Kq98lR6S-6VfP9AThJMrGBW8B-4CmpwD9IC0XNzlqjw5_pHjAL9Zg917GeOkHCCsD1_S8nBVsjwSkSNebZbbkjbP2n6xKVsC9UEUyOhyF-Kp5_ItMORMo2t8tJcltcUkXuV5bOT1dB-FZvFB8Y8eUKA6I_EInv8Dn8SDuSDfRicLisLMHisX0Ug5nsYCL3r4THg" alt="Contemporary Nepali graphic print blending Paubha mandala geometry, Dhaka weave, pagoda silhouettes, and botanical motifs" class="w-full h-full object-cover">
               </div>
               <div class="w-full max-w-sm flex items-center justify-between border-t border-on-surface pt-gutter-xs">
                 <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">FIG 01 · PAUBHA / DHAKA</span>
@@ -262,7 +286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 02: ABOUT — THE PERSON BEHIND THE WORK (Deep Indigo Editorial Band) -->
       <section id="about" class="relative overflow-hidden bg-secondary text-on-secondary border-b border-on-surface">
         <!-- Faint Thangka Ornamental Pattern Background -->
-        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.12] invert mix-blend-screen bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCOm5Ix9Jc8Nsx0KHHjCKOVe0791pHeK1hG-IqUEW2t6JeeKwXHkmhRKo77zMJgPYyIAeAZ8kosjX-Xz8y9JkUT69JYCUK846yfgYyckEPidYTUwUyy9zveXGamKQb2iVkIRNvf71jOaNHSRFHxl8_46D8yaIeebwhlAtLj83zqynIKgtxsZ03K1g7URrA_v8wKeHlGwxSYSX7TJPJfExWUELfd70sw74mghoaIpZO_H9hO4r9VnLtyFrmlVbe0MEbywA&#39;); background-size: 720px auto;"></div>
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.12] invert mix-blend-screen bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBMuotn6hAGUaFByqDCrBzCDOQvQg4ujbrADH2TJ19jdZ-kTp66CC0t_TLgjjgbzwUasNZELh4yfrIIy5g_jXCdSjyf5Om7yA2wGvyyoIGcKwcbz6edMSyHv04LLernEJHQGv7WRCH15t6wttRvzfKPIJawwM4cYKLtR1WQoQKOm4_e-jz_cCnJlasRR8H6iYfqZlZ6Vvn0Hj7hxDhIRCvEZJwACmYn0_fn-YxLAjk4ffER20-7NAhMyY7YQwfe5J8toA&#39;); background-size: 720px auto;"></div>
         <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
           <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-sky-cerulean/40">
             <span class="font-label text-label-lg bg-antique-gold text-on-antique-gold px-gutter-sm py-gutter-xs uppercase tabular-nums" data-design-text-token="label-lg">02 / THE PERSON BEHIND THE WORK</span>
@@ -274,7 +298,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="lg:col-span-5">
               <figure class="flex flex-col gap-gutter-sm">
                 <div class="aspect-[3/2] overflow-hidden border-2 border-sky-cerulean bg-surface-container">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNX4FXvH3pwz7ZKQPu7mntFbr95ziqZECtK1ul-98-osh9USwjQWCHrkUpw56-Na8hCqsJTNYNMj5xlE5ZWxzDccBbWLafngP0ll62IMqpkvPqGfQotHui9caNR4j-BgIheZmigePkIE0kqa9RyIoqwjmORV8wbzWQITxu-6oqLs43_S7fBldAis-7_dSCAHtdmDiph115JKBShxU8zSsjmgTqnc0IzJX5PYUTcVfAb13yWq4vyGMklVc" alt="Contemporary Nepali Paubha painting with cobalt blue, sindoor red, and emerald figures amidst swirling ribbons and butterflies" class="w-full h-full object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUx6-SlBzWfwchWR7LXbWbDAWb9tclBLzbrP7u18C85EY7yly6wNz4tZGwZrnmgmfkC4J0smumF5hvL6-E8CJfKUgiB9utceEX-t_tB8j7_MhEP0h2ZBG3psyic_bDeVUXptsngH9YCPJYcOwoQ87ImBUbRLeELm4e_W88qRZ4-Zlc3Qkbsce-z6jzHBN9Gus1WgmsLvPad8J4fjDCi9fjZS9RqRdyk5SajvEcGkOeSCjOLI5B65eBXpY" alt="Contemporary Nepali Paubha painting with cobalt blue, sindoor red, and emerald figures amidst swirling ribbons and butterflies" class="w-full h-full object-cover">
                 </div>
                 <figcaption class="pt-gutter-xs flex items-center justify-between border-t border-sky-cerulean/40">
                   <span class="font-label text-label-sm text-lokta-cream uppercase" data-design-text-token="label-sm">FIG 02 · CONTEMPORARY PAUBHA</span>
@@ -315,143 +339,273 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- SECTION 03: SELECTED EXPLORATIONS -->
       <section id="explorations" class="border-b border-on-surface">
-        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
-            <div>
-              <span class="inline-block font-label text-label-lg bg-sky-cerulean text-on-sky-cerulean px-gutter-sm py-gutter-xs uppercase mb-gutter-sm" data-design-text-token="label-lg">03 / SELECTED EXPLORATIONS</span>
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-[112px]">
+
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl md:mb-[72px]">
+            <div class="max-w-2xl">
+              <span class="inline-block font-label text-label-lg bg-sky-cerulean text-on-sky-cerulean px-gutter-sm py-gutter-xs uppercase mb-gutter-md" data-design-text-token="label-lg">03 / SELECTED EXPLORATIONS</span>
               <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">
                 Curated artifacts &amp; case studies
               </h2>
             </div>
-            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
-              Hardware, software, and open-ended research.
+            <p class="font-body text-body-lg text-on-surface-variant max-w-sm text-pretty" data-design-text-token="body-lg">
+              Hardware, software, and open-ended research. Each project is an extended study in craft, systems, and place.
             </p>
           </div>
 
           <!-- COMPONENT: tabs-horizontal -->
           <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
-            <div role="tablist" aria-label="Exploration disciplines" class="flex flex-wrap items-center gap-gutter-lg border-b border-on-surface mb-gutter-xl">
-              <button role="tab" id="tab-all" data-filter="all" aria-selected="true" tabindex="0" class="exploration-tab py-gutter-sm border-b-2 border-secondary text-secondary font-label text-label-lg uppercase transition-colors duration-state-change">
+            <div role="tablist" aria-label="Exploration disciplines" class="flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-sm border-b border-on-surface mb-gutter-xl md:mb-[80px]">
+              <button role="tab" id="tab-all" data-filter="all" aria-selected="true" tabindex="0" class="exploration-tab py-gutter-md border-b-2 border-secondary text-secondary font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">All (06)</span>
               </button>
-              <button role="tab" id="tab-hardware" data-filter="hardware" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+              <button role="tab" id="tab-hardware" data-filter="hardware" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">Hardware &amp; Electronics</span>
               </button>
-              <button role="tab" id="tab-software" data-filter="software" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+              <button role="tab" id="tab-software" data-filter="software" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">Software &amp; Systems</span>
               </button>
-              <button role="tab" id="tab-research" data-filter="research" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
+              <button role="tab" id="tab-research" data-filter="research" aria-selected="false" tabindex="-1" class="exploration-tab py-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg uppercase transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">Research &amp; Experiments</span>
               </button>
             </div>
 
-            <!-- Unboxed Editorial Exhibition Spread + Archival Index -->
-            <div id="exploration-grid" class="flex flex-col gap-gutter-xl">
+            <!-- Editorial Project Spreads -->
+            <div id="exploration-grid" class="flex flex-col gap-gutter-xl md:gap-[96px]">
 
-              <!-- Featured Plate 01: Hardware (Asymmetrical 12-col Editorial Spread) -->
-              <article data-category="hardware" data-case-id="lora-mesh" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center pb-gutter-xl border-b border-on-surface">
-                <div class="lg:col-span-7 overflow-hidden border-2 border-primary bg-surface-container">
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuEN1lqpouOKimVF-HTZZBwNHZAwrPaqHjr1rk2a3YLJP1PErizLfYKZGEi9ggU3-gdWVX1T34eTfJ327K1SPUr2-QzW-yQ4aelB5Vibn3U5ZdOTLY9ZznROsMmkMTAQTrvDZJfc8fnul0pEd4CCvj73zqfK053NrFF0f5ygAdOdZGAllVpCVkx5VUIqm97YHh-KDlCng7US5Ja5vIoSepka-C_e_XRDb1cMpWFAWLgD-ahPFS82ojaS-oxr-q" alt="Custom indigo and gold LoRa telemetry PCB on Lokta paper" class="w-full aspect-[16/10] object-cover">
+              <!-- 01 · LoRa Telemetry -->
+              <article data-category="hardware" data-case-id="lora-mesh" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center pb-gutter-xl md:pb-[96px] border-b border-on-surface">
+                <div class="lg:col-span-7 overflow-hidden border-2 border-primary bg-surface-container p-gutter-md md:p-gutter-lg">
+                  <div class="flex flex-col items-center justify-center gap-gutter-md aspect-[16/10] border border-dashed border-outline-variant bg-surface-container-low/60 px-gutter-lg text-center">
+                    <span class="font-display text-display-md text-primary/40 tabular-nums">01</span>
+                    <span class="font-label text-label-lg text-on-surface-variant uppercase" data-design-text-token="label-lg">Image placeholder</span>
+                    <span class="font-body text-body-sm text-on-surface-variant max-w-xs" data-design-text-token="body-sm">Custom indigo and gold LoRa telemetry PCB on Lokta paper</span>
+                  </div>
                 </div>
                 <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pl-gutter-lg">
-                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
                     <span class="font-label text-label-sm bg-terracotta text-on-terracotta px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">01 · HARDWARE &amp; ELECTRONICS</span>
                     <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
                   </div>
                   <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Himalayan LoRa Telemetry</h3>
-                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
                     Solar sub-GHz sensor nodes relaying ridgeline microclimate and moisture data without cellular coverage.
                   </p>
-                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
                     <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">STM32 · SX1262 · PCB</span>
-                    <button type="button" data-open-case="lora-mesh" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-antique-gold text-on-antique-gold hover:bg-primary hover:text-on-primary px-gutter-md py-gutter-xs uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                    <button type="button" data-open-case="lora-mesh" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-antique-gold text-on-antique-gold hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
                       Case Study →
                     </button>
                   </div>
                 </div>
               </article>
 
-              <!-- Featured Plates 02 & 03: Two-Column Unboxed Editorial Plates -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl pb-gutter-xl border-b border-on-surface">
-                <article data-category="software" data-case-id="devanagari-engine" class="exploration-card flex flex-col justify-between gap-gutter-md">
-                  <div class="flex flex-col gap-gutter-md">
-                    <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
-                      <span class="font-label text-label-sm bg-secondary text-on-secondary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">02 · SOFTWARE &amp; SYSTEMS</span>
-                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
-                    </div>
-                    <div class="overflow-hidden border-2 border-secondary bg-surface-container">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZOBps7GPZUP9ZYVrAt6FgnV3Zd95sewUNbA27VfzEKoJkeF5Xu8P3QiMIr-eE2dPptqRt8rPsRIWhh3Fxdkmesw0RBa3DSXKM_EiQGIY8FTp-LsiZ7L4Day57_v8sPgZQZmlNEzloT-t102e8dhTOXpocHmmGbTmG8Wh6AUYnYYaEIdGrT6OvNSZJh4eNYktCCu15-PPJ8aauUAkKmbi-2E2-BndFs5WpFwYPKydBQ4Ahqxj6Y8sWJDYDw3BG" alt="Algorithmic Devanagari typography study in indigo and sindoor red" class="w-full aspect-[4/3] object-cover">
-                    </div>
-                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Devanagari Glyph Engine</h3>
-                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                      Browser-native shaping and Bezier interpolation exploring woodblock proportions for Nepali conjuncts.
-                    </p>
+              <!-- 02 · Devanagari Glyph Engine -->
+              <article data-category="software" data-case-id="devanagari-engine" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center pb-gutter-xl md:pb-[96px] border-b border-on-surface">
+                <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pr-gutter-lg lg:order-1">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                    <span class="font-label text-label-sm bg-secondary text-on-secondary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">02 · SOFTWARE &amp; SYSTEMS</span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
                   </div>
-                  <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Devanagari Glyph Engine</h3>
+                  <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    Browser-native shaping and Bezier interpolation exploring woodblock proportions for Nepali conjuncts.
+                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
                     <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">WEBGL · RUST WASM</span>
-                    <button type="button" data-open-case="devanagari-engine" class="font-label text-label-lg text-secondary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                    <button type="button" data-open-case="devanagari-engine" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-secondary text-on-secondary hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
                       Case Study →
                     </button>
                   </div>
-                </article>
+                </div>
+                <div class="lg:col-span-7 lg:order-2 overflow-hidden border-2 border-secondary bg-surface-container p-gutter-md md:p-gutter-lg">
+                  <div class="flex flex-col items-center justify-center gap-gutter-md aspect-[16/10] border border-dashed border-outline-variant bg-surface-container-low/60 px-gutter-lg text-center">
+                    <span class="font-display text-display-md text-secondary/40 tabular-nums">02</span>
+                    <span class="font-label text-label-lg text-on-surface-variant uppercase" data-design-text-token="label-lg">Image placeholder</span>
+                    <span class="font-body text-body-sm text-on-surface-variant max-w-xs" data-design-text-token="body-sm">Algorithmic Devanagari typography study in indigo and sindoor red</span>
+                  </div>
+                </div>
+              </article>
 
-                <article data-category="research" data-case-id="dhaka-polyrhythm" class="exploration-card flex flex-col justify-between gap-gutter-md">
-                  <div class="flex flex-col gap-gutter-md">
-                    <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
-                      <span class="font-label text-label-sm bg-tertiary text-on-tertiary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">03 · RESEARCH &amp; EXPERIMENTS</span>
-                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
-                    </div>
-                    <div class="overflow-hidden border-2 border-tertiary bg-surface-container">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHkYCUdbWAZgcu1Kk5sEcpwxNmFasUWRALQKQS42iHg3SO0m__l_U_WO-HMpJ-tWpvLB_dBib-PPI9QKDRtEMcUOtihMfAHJlUI9noNC48HoBz3L3AhhHa9euCtDuPcsUgkXiWiaO5MmFblVDLoYEgVZx0ht7Y7QfMlTdlfu7o1P-3sOZNqrzZjPTsovgzk5EbNt35qUdUCcecR75IwclRfME0i9mBg9VmhnMGCcY_SyHvrJev7UrZdFqFgnKK" alt="Dhaka geometric textile swatch beside printed oscilloscope waveform on Lokta paper" class="w-full aspect-[4/3] object-cover">
-                    </div>
-                    <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dhaka Weave Polyrhythm</h3>
-                    <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                      Translating Palpali Dhaka warp-and-weft matrices into generative Euclidean synthesizer rhythms.
-                    </p>
+              <!-- 03 · Dhaka Weave Polyrhythm -->
+              <article data-category="research" data-case-id="dhaka-polyrhythm" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center pb-gutter-xl md:pb-[96px] border-b border-on-surface">
+                <div class="lg:col-span-7 overflow-hidden border-2 border-tertiary bg-surface-container p-gutter-md md:p-gutter-lg">
+                  <div class="flex flex-col items-center justify-center gap-gutter-md aspect-[16/10] border border-dashed border-outline-variant bg-surface-container-low/60 px-gutter-lg text-center">
+                    <span class="font-display text-display-md text-tertiary/40 tabular-nums">03</span>
+                    <span class="font-label text-label-lg text-on-surface-variant uppercase" data-design-text-token="label-lg">Image placeholder</span>
+                    <span class="font-body text-body-sm text-on-surface-variant max-w-xs" data-design-text-token="body-sm">Dhaka geometric textile swatch beside printed oscilloscope waveform</span>
                   </div>
-                  <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                </div>
+                <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pl-gutter-lg">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                    <span class="font-label text-label-sm bg-tertiary text-on-tertiary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">03 · RESEARCH &amp; EXPERIMENTS</span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
+                  </div>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Dhaka Weave Polyrhythm</h3>
+                  <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    Translating Palpali Dhaka warp-and-weft matrices into generative Euclidean synthesizer rhythms.
+                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
                     <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">WEBAUDIO · DSP</span>
-                    <button type="button" data-open-case="dhaka-polyrhythm" class="font-label text-label-lg text-tertiary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                    <button type="button" data-open-case="dhaka-polyrhythm" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-tertiary text-on-tertiary hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
                       Case Study →
                     </button>
                   </div>
-                </article>
+                </div>
+              </article>
+
+              <!-- 04 · FieldNote -->
+              <article data-category="software" data-case-id="fieldnote-ios" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center pb-gutter-xl md:pb-[96px] border-b border-on-surface">
+                <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pr-gutter-lg lg:order-1">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                    <span class="font-label text-label-sm bg-secondary text-on-secondary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">04 · SOFTWARE &amp; SYSTEMS</span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
+                  </div>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">FieldNote — Offline Voice &amp; Sketch</h3>
+                  <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    SwiftUI and on-device Whisper iOS notebook for field sketches without cloud dependency.
+                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">SWIFTUI · WHISPER · SQLITE</span>
+                    <button type="button" data-open-case="fieldnote-ios" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-secondary text-on-secondary hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 lg:order-2 overflow-hidden border-2 border-secondary bg-surface-container p-gutter-md md:p-gutter-lg">
+                  <div class="flex flex-col items-center justify-center gap-gutter-md aspect-[16/10] border border-dashed border-outline-variant bg-surface-container-low/60 px-gutter-lg text-center">
+                    <span class="font-display text-display-md text-secondary/40 tabular-nums">04</span>
+                    <span class="font-label text-label-lg text-on-surface-variant uppercase" data-design-text-token="label-lg">Image placeholder</span>
+                    <span class="font-body text-body-sm text-on-surface-variant max-w-xs" data-design-text-token="body-sm">Offline field notes and sketches on an iPhone</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 05 · Brass-Touch Resonator -->
+              <article data-category="hardware" data-case-id="tactile-synth" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center pb-gutter-xl md:pb-[96px] border-b border-on-surface">
+                <div class="lg:col-span-7 overflow-hidden border-2 border-primary bg-surface-container p-gutter-md md:p-gutter-lg">
+                  <div class="flex flex-col items-center justify-center gap-gutter-md aspect-[16/10] border border-dashed border-outline-variant bg-surface-container-low/60 px-gutter-lg text-center">
+                    <span class="font-display text-display-md text-primary/40 tabular-nums">05</span>
+                    <span class="font-label text-label-lg text-on-surface-variant uppercase" data-design-text-token="label-lg">Image placeholder</span>
+                    <span class="font-body text-body-sm text-on-surface-variant max-w-xs" data-design-text-token="body-sm">Etched brass and FR4 capacitive touch instrument</span>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pl-gutter-lg">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                    <span class="font-label text-label-sm bg-terracotta text-on-terracotta px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">05 · HARDWARE &amp; ELECTRONICS</span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2024</span>
+                  </div>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Brass-Touch Capacitive Resonator</h3>
+                  <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    Etched brass and FR4 instrument translating finger pressure into analog filter sweeps.
+                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">RP2040 · ANALOG FILTER</span>
+                    <button type="button" data-open-case="tactile-synth" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-antique-gold text-on-antique-gold hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 06 · Transit Graph -->
+              <article data-category="research" data-case-id="transit-graph" class="exploration-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
+                <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pr-gutter-lg lg:order-1">
+                  <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                    <span class="font-label text-label-sm bg-tertiary text-on-tertiary px-gutter-sm py-gutter-xs uppercase" data-design-text-token="label-sm">06 · RESEARCH &amp; EXPERIMENTS</span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
+                  </div>
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Kathmandu Informal Transit Graph</h3>
+                  <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    Inferring micro-bus and tempo route topologies from sparse GPS traces and landmarks.
+                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">MAP-MATCHING · HMM</span>
+                    <button type="button" data-open-case="transit-graph" class="whitespace-nowrap shrink-0 font-label text-label-lg bg-tertiary text-on-tertiary hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
+                      Case Study →
+                    </button>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 lg:order-2 overflow-hidden border-2 border-tertiary bg-surface-container p-gutter-md md:p-gutter-lg">
+                  <div class="flex flex-col items-center justify-center gap-gutter-md aspect-[16/10] border border-dashed border-outline-variant bg-surface-container-low/60 px-gutter-lg text-center">
+                    <span class="font-display text-display-md text-tertiary/40 tabular-nums">06</span>
+                    <span class="font-label text-label-lg text-on-surface-variant uppercase" data-design-text-token="label-lg">Image placeholder</span>
+                    <span class="font-body text-body-sm text-on-surface-variant max-w-xs" data-design-text-token="body-sm">Route graph of Kathmandu micro-bus and tempo corridors</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FIELD & STUDIO GALLERY SECTION (Warm Parchment Editorial Mosaic) -->
+      <section id="gallery" class="bg-surface-container text-on-surface border-b border-on-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-on-surface">
+            <div>
+              <span class="inline-block font-label text-label-lg bg-tertiary text-on-tertiary px-gutter-sm py-gutter-xs uppercase mb-gutter-sm" data-design-text-token="label-lg">FIELD &amp; STUDIO · GALLERY</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+                At the bench &amp; in the field
+              </h2>
+            </div>
+            <span class="font-label text-label-sm text-tertiary uppercase tabular-nums" data-design-text-token="label-sm">05 ARCHIVAL FRAMES</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Tall Portrait Anchor (Left 5 cols) -->
+            <figure class="lg:col-span-5 flex flex-col justify-between gap-gutter-xs">
+              <div class="flex-1 aspect-[3/4] overflow-hidden border-2 border-primary bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQwvvX8pqQDQ_20jaM-5vLNipnaLKHSZ3XRXaA-7otSKWmGpprl4APhJHjJWYSsh8fSPhaBhbjzZPX_CrFz2bw-RrRT20uYxIh2g9CS7LafSdSpakj0WnOxzJxZc5jhyEYj3L-cqxVMMOU357IrwMWtbNkVSv7p4JHC_ypxQpv2OJb0WgkfI1a0frLil5clZSNOo7rJXYQPZN8D7oRfUC0o6V43UYiiSdjjGcM8ZKMcgTLfOQOcchNYM_1PZ3Y" alt="Bibek Chand at his Kathmandu studio desk with laptop, breadboard, and sketchbook" class="w-full h-full object-cover object-top">
+              </div>
+              <figcaption class="font-label text-label-sm text-on-surface-variant uppercase pt-gutter-xs border-t border-outline-variant flex items-center justify-between" data-design-text-token="label-sm">
+                <span>01 · KATHMANDU STUDIO</span>
+                <span class="text-tertiary">PORTRAIT</span>
+              </figcaption>
+            </figure>
+
+            <!-- Varied Asymmetric Mosaic (Right 7 cols) -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg">
+              <!-- Top staggered pair: Wide Field + Tall Detail -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-stretch">
+                <figure class="sm:col-span-7 flex flex-col gap-gutter-xs">
+                  <div class="aspect-[4/3] overflow-hidden border-2 border-tertiary bg-surface">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrApCz0lesddSwskb14nUqL_VR8tskQ7tG7xEmOPl9O35zAxDwEJSj6GlSkDjQU9AjpPwHoVmKlFoJ_P_Y9oHZraahNmXbu6xU78SSq1MRYJjAgMeIk_48ubMe-ytn91k-V8yM5vx8llZy5DyME5SHEYFKvxqI1C-qPr7At8aykawTDsWBspo7W3ZkCeDlzoUyN2dLJuz3vx8y2gVlqjMjzHyPRwynLvxC7rBqtiwJU1pxm4i8zsxkJvyy7KQTXFXA" alt="Bibek Chand outdoors in Bardiya grasslands testing a handheld LoRa field sensor" class="w-full h-full object-cover object-top">
+                  </div>
+                  <figcaption class="font-label text-label-sm text-on-surface-variant uppercase pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">
+                    02 · BARDIYA FIELD TEST
+                  </figcaption>
+                </figure>
+                <figure class="sm:col-span-5 flex flex-col gap-gutter-xs">
+                  <div class="aspect-[3/4] sm:aspect-auto sm:flex-1 overflow-hidden border border-on-surface bg-surface">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAM62zRz1OsCQej5HnwBvCWpPG-_PYNJW522G8jtftvV4IbXOgCCHo-CLtMnlQ6P0wRZu4OHb278kdAO-DbcMo9FSE6pnZeWmMIaL1aKhruLZW3L8fqEtec7Y6BTtQmzd97MzNn9gHo3joP9csBdC3_UidhpLWawUhgLmzE8YQYu60CpO-dEteZVtYWEWrRFENZtaaimcC5dJJ9q-WIDUy1ryk2K9_lMzCvQFjcAgGrA2CO8rhs1xDehikeX63w" alt="Etched circuit board beside carved Nepali wooden printing block and crimson sindoor pigment" class="w-full h-full object-cover">
+                  </div>
+                  <figcaption class="font-label text-label-sm text-on-surface-variant uppercase pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">
+                    03 · BRASS &amp; SINDOOR
+                  </figcaption>
+                </figure>
               </div>
 
-              <!-- Archival Index Rows (04–06): Raw Swiss Broadsheet List -->
-              <div class="divide-y divide-outline-variant border-b border-on-surface">
-                <article data-category="software" data-case-id="fieldnote-ios" class="exploration-card grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center py-gutter-lg hover:bg-sky-cerulean/20 px-gutter-sm transition-colors duration-state-change">
-                  <span class="md:col-span-2 font-label text-label-sm text-secondary uppercase tabular-nums" data-design-text-token="label-sm">04 · SOFTWARE</span>
-                  <h3 class="md:col-span-4 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">FieldNote — Offline Voice &amp; Sketch</h3>
-                  <p class="md:col-span-4 font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">SwiftUI + on-device Whisper iOS notebook for field sketches without cloud dependency.</p>
-                  <div class="md:col-span-2 flex md:justify-end">
-                    <button type="button" data-open-case="fieldnote-ios" class="font-label text-label-lg text-secondary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
-                      Case Study →
-                    </button>
+              <!-- Bottom staggered pair: Square Night Desk + Wide Workbench -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-stretch">
+                <figure class="sm:col-span-5 flex flex-col gap-gutter-xs">
+                  <div class="aspect-square overflow-hidden border border-on-surface bg-surface">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhip3WckFShV9jStfk5BECocR0V62KczwjgSNbJ8HYZ70F0PLJzFoJGd6tc8EtzPrujRdLFrH98d0VyPaoNNd80_NQXxUZ3YOQyy5YqvrHJNu0FS1aGv2ffTClDEahxfkyh7DnVj8Xbm5TPpJ3i3WZn-9OM5RtqmG6UN07NOzMLKBUTiIZOYOAb9BYZ5aqlQya03fsZxsVMBW2nu0qqiUmJDX-ePke3Vg29l0VxXcuQT7P2pOsWSiZqbI5Iw" alt="Late-night coding desk in Kathmandu with brass lamp and geometric sketches" class="w-full h-full object-cover">
                   </div>
-                </article>
-
-                <article data-category="hardware" data-case-id="tactile-synth" class="exploration-card grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center py-gutter-lg hover:bg-antique-gold/25 px-gutter-sm transition-colors duration-state-change">
-                  <span class="md:col-span-2 font-label text-label-sm text-on-surface uppercase tabular-nums" data-design-text-token="label-sm">05 · HARDWARE</span>
-                  <h3 class="md:col-span-4 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Brass-Touch Capacitive Resonator</h3>
-                  <p class="md:col-span-4 font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Etched brass &amp; FR4 instrument translating finger pressure into analog filter sweeps.</p>
-                  <div class="md:col-span-2 flex md:justify-end">
-                    <button type="button" data-open-case="tactile-synth" class="font-label text-label-lg text-secondary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
-                      Case Study →
-                    </button>
+                  <figcaption class="font-label text-label-sm text-on-surface-variant uppercase pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">
+                    04 · NIGHT SHADERS
+                  </figcaption>
+                </figure>
+                <figure class="sm:col-span-7 flex flex-col gap-gutter-xs">
+                  <div class="aspect-[16/10] sm:aspect-auto sm:flex-1 overflow-hidden border-2 border-antique-gold bg-surface">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCARazxdJgSJ6GxnuO8GUZGcrNL-Cskgnug-MXn-yL-2OrK35n3wS05pPD7x55_YqaQqp_CSefj-BGLiauZ_4wPRBr97YwBetiBzNwrYnj-z-_VNL2gwppEKjSP1hjWfVKYNELCZDcCvJv_kOV_CHcN7LcvOfDLPsC-lavVFd5iSnYENUoJ9vRRsNZokhJ61op_Ki6TZVzuetNeZdF7MALt0iIwW0yNOu79F-1_kYg8LBuDzWkMw6HRV3SfGIYb5xk" alt="Workbench with custom PCB, brass calipers, and Lokta paper geometric mandala notes" class="w-full h-full object-cover">
                   </div>
-                </article>
-
-                <article data-category="research" data-case-id="transit-graph" class="exploration-card grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center py-gutter-lg hover:bg-terracotta/15 px-gutter-sm transition-colors duration-state-change">
-                  <span class="md:col-span-2 font-label text-label-sm text-tertiary uppercase tabular-nums" data-design-text-token="label-sm">06 · RESEARCH</span>
-                  <h3 class="md:col-span-4 font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Kathmandu Informal Transit Graph</h3>
-                  <p class="md:col-span-4 font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Inferring micro-bus &amp; tempo route topologies from sparse GPS traces and landmarks.</p>
-                  <div class="md:col-span-2 flex md:justify-end">
-                    <button type="button" data-open-case="transit-graph" class="font-label text-label-lg text-tertiary hover:text-primary uppercase transition-colors duration-state-change" data-design-text-token="label-lg">
-                      Case Study →
-                    </button>
-                  </div>
-                </article>
+                  <figcaption class="font-label text-label-sm text-on-surface-variant uppercase pt-gutter-xs border-t border-outline-variant" data-design-text-token="label-sm">
+                    05 · WORKBENCH &amp; LOKTA
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
@@ -553,7 +707,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- SECTION 05: CONTACT (Vibrant Sky Cerulean Editorial Spread) -->
       <section id="contact" class="relative overflow-hidden bg-sky-cerulean text-on-sky-cerulean border-b border-on-surface">
         <!-- Faint Thangka Ornamental Pattern Watermark -->
-        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.11] mix-blend-multiply bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCOm5Ix9Jc8Nsx0KHHjCKOVe0791pHeK1hG-IqUEW2t6JeeKwXHkmhRKo77zMJgPYyIAeAZ8kosjX-Xz8y9JkUT69JYCUK846yfgYyckEPidYTUwUyy9zveXGamKQb2iVkIRNvf71jOaNHSRFHxl8_46D8yaIeebwhlAtLj83zqynIKgtxsZ03K1g7URrA_v8wKeHlGwxSYSX7TJPJfExWUELfd70sw74mghoaIpZO_H9hO4r9VnLtyFrmlVbe0MEbywA&#39;); background-size: 720px auto;"></div>
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 opacity-[0.11] mix-blend-multiply bg-repeat bg-top" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBMuotn6hAGUaFByqDCrBzCDOQvQg4ujbrADH2TJ19jdZ-kTp66CC0t_TLgjjgbzwUasNZELh4yfrIIy5g_jXCdSjyf5Om7yA2wGvyyoIGcKwcbz6edMSyHv04LLernEJHQGv7WRCH15t6wttRvzfKPIJawwM4cYKLtR1WQoQKOm4_e-jz_cCnJlasRR8H6iYfqZlZ6Vvn0Hj7hxDhIRCvEZJwACmYn0_fn-YxLAjk4ffER20-7NAhMyY7YQwfe5J8toA&#39;); background-size: 720px auto;"></div>
         <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
             <div class="lg:col-span-8 flex flex-col gap-gutter-md">
@@ -590,7 +744,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <footer class="bg-secondary text-on-secondary">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-sm">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9P8EIF-HLXLTrowGouo37JtNhbRjkW7joWKavemZVONZ47daEAU0PnzADsJvlIlqbmcZyic4ErJpid60XRpwAv1rheMlmb8oGZf-gD4IsAxu3IHLdPCL9v9ATKGY14ymRYf9rbaDFRXcW_GFrCOZS6gkT6Tm4_z4sbQR-FWhIa238QEOWMc8a9VJKGeyIR6IGGZZLL4PePHaJ6pur0qAP2gopqa2C5r3mzDojvF3fnk56m1FE_JitO1fMgnX1Jw" alt="Bibek Chand" class="h-8 w-auto object-contain invert mix-blend-screen">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAklk-ihYrri4mZjuLPhym2teq3LzECr7t76tv9G2DPShOF5elCaPjYRSPKQFZTlDWbGn4p3sxf62IBEDkNidyegSL-pgP858T_dpoBBHg7hj5gz-yH-LgAGWhObrybJzjc9VbBcYaq6YF81_DtLjHJBRgqAtjZ53_SK6un7IH1RxvGm4XlHuZjVStryUsAvsM_-kW_WJZv_jiWTStt8XGwYpGQ7s6nH2CqKNm1b3wrJws5Y1Okk2tyNL9WwS4QQg" alt="Bibek Chand" class="h-8 w-auto object-contain invert mix-blend-screen">
           <span class="font-label text-label-sm text-lokta-cream uppercase" data-design-text-token="label-sm">— Between Worlds</span>
         </div>
         <span class="font-label text-label-sm text-sky-cerulean uppercase tabular-nums" data-design-text-token="label-sm">KATHMANDU · 2026 · DIGITAL ARCHIVE</span>
@@ -728,6 +882,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       modal.addEventListener('click', function (e) {
         if (e.target === modal) modal.setAttribute('hidden', '');
       });
+
+      // Thangka Motif Click Tidbits
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var tidbitSvgs = [
+          '<svg width="16" height="18" viewBox="0 0 24 24"><path d="M12 2 C16 7 18 13 12 21 C6 13 8 7 12 2 Z" fill="#D92B4B" stroke="#EBB83D" stroke-width="1.4"/><path d="M12 5 L12 18" stroke="#FAF3E3" stroke-width="1.1" stroke-linecap="round"/></svg>',
+          '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 7 H17 V17 H7 Z M10 4 V20 M14 4 V20 M4 10 H20 M4 14 H20" fill="none" stroke="#D92B4B" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#EBB83D"/></svg>',
+          '<svg width="18" height="14" viewBox="0 0 26 20"><path d="M4 14 C2 10 6 6 10 8 C11 4 17 4 18 8 C22 7 24 11 21 14 C17 16 8 16 4 14 Z" fill="#FAF3E3" stroke="#D92B4B" stroke-width="1.6"/><path d="M8 12 C10 10 13 10 15 12" fill="none" stroke="#EBB83D" stroke-width="1.2" stroke-linecap="round"/></svg>',
+          '<svg width="16" height="16" viewBox="0 0 22 22"><circle cx="11" cy="7" r="3" fill="#D92B4B" stroke="#EBB83D" stroke-width="1.1"/><circle cx="7" cy="14" r="3" fill="#1D3E8A" stroke="#EBB83D" stroke-width="1.1"/><circle cx="15" cy="14" r="3" fill="#EBB83D" stroke="#1C160C" stroke-width="1"/></svg>'
+        ];
+        document.addEventListener('pointerdown', function (e) {
+          for (var i = 0; i < 8; i++) {
+            var angle = (Math.PI * 2 / 8) * i + (Math.random() * 0.25 - 0.125);
+            var dist = 32 + (i % 2) * 14;
+            var fleck = document.createElement('div');
+            fleck.className = 'thangka-motif-fleck';
+            fleck.style.left = e.clientX + 'px';
+            fleck.style.top = e.clientY + 'px';
+            fleck.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+            fleck.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+            fleck.style.setProperty('--rot', (angle * 180 / Math.PI + 90) + 'deg');
+            fleck.innerHTML = tidbitSvgs[i % tidbitSvgs.length];
+            document.body.appendChild(fleck);
+            (function (el) { setTimeout(function () { el.remove(); }, 520); })(fleck);
+          }
+        });
+      }
     })();
   </script>
 

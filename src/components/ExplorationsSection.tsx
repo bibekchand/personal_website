@@ -1,4 +1,7 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
 import CaseStudyModal from './CaseStudyModal'
 import ScenePanel from './ScenePanel'
 import TextReveal from './TextReveal'
@@ -9,169 +12,305 @@ import {
   type ExplorationDiscipline,
 } from '../constants/explorations'
 
-const ACTION_LABEL = 'Case Study →'
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-type ExplorationCardProps = {
+const DEFAULT_ACTION_LABEL = 'Case Study →'
+
+type ExplorationSpreadProps = {
   exploration: Exploration
-  filtered: boolean
+  /** Even indexes put the placeholder panel on the left, odd on the right. */
+  imageOnRight: boolean
+  isLast: boolean
   onOpenCase: (id: string) => void
 }
 
-function ExplorationAction({
+function ExplorationSpread({
   exploration,
+  imageOnRight,
+  isLast,
   onOpenCase,
-}: Pick<ExplorationCardProps, 'exploration' | 'onOpenCase'>) {
-  return (
-    <button
-      type="button"
-      onClick={() => onOpenCase(exploration.id)}
-      aria-haspopup="dialog"
-      className={`shrink-0 whitespace-nowrap font-label text-[10px] md:text-label-lg uppercase transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${exploration.actionClassName}`}
-    >
-      {ACTION_LABEL}
-    </button>
-  )
-}
+}: ExplorationSpreadProps) {
+  const articleRef = useRef<HTMLElement>(null)
+  const mediaRef = useRef<HTMLDivElement>(null)
+  const mediaInnerRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const descriptionRef = useRef<HTMLParagraphElement>(null)
 
-function FeaturedExplorationCard({
-  exploration,
-  filtered,
-  onOpenCase,
-}: ExplorationCardProps) {
+  useGSAP(
+    () => {
+      const article = articleRef.current
+      const media = mediaRef.current
+      const mediaInner = mediaInnerRef.current
+      const title = titleRef.current
+      const description = descriptionRef.current
+      const action = article?.querySelector<HTMLElement>('[data-project-action]')
+      if (!article || !media || !mediaInner || !title || !description) {
+        return
+      }
+
+      const metaTags = article.querySelectorAll<HTMLElement>('[data-project-meta]')
+      const techTags = article.querySelectorAll<HTMLElement>('[data-project-tech]')
+
+      const mm = gsap.matchMedia()
+
+      // Entrance: coordinated text + editorial clipping-mask image reveal.
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const clipStart = imageOnRight
+          ? 'inset(8% 0% 8% 16%)'
+          : 'inset(8% 16% 8% 0%)'
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          scrollTrigger: {
+            trigger: article,
+            start: 'top 78%',
+            once: true,
+          },
+        })
+
+        tl.fromTo(
+          media,
+          {
+            clipPath: clipStart,
+            scale: 1.06,
+            opacity: 0.75,
+          },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            scale: 1,
+            opacity: 1,
+            duration: 1.2,
+            ease: 'power3.out',
+          },
+          0,
+        )
+
+        if (metaTags.length > 0) {
+          tl.from(
+            metaTags,
+            {
+              opacity: 0,
+              y: 12,
+              duration: 0.45,
+              stagger: 0.06,
+              ease: 'power2.out',
+            },
+            0.1,
+          )
+        }
+
+        tl.from(
+          title,
+          {
+            opacity: 0,
+            y: 35,
+            duration: 0.8,
+            ease: 'power3.out',
+          },
+          0.18,
+        ).from(
+          description,
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+            ease: 'power2.out',
+          },
+          0.4,
+        )
+
+        if (techTags.length > 0) {
+          tl.from(
+            techTags,
+            {
+              opacity: 0,
+              y: 12,
+              duration: 0.4,
+              stagger: 0.07,
+              ease: 'power2.out',
+            },
+            0.6,
+          )
+        }
+
+        if (action) {
+          tl.from(
+            action,
+            {
+              opacity: 0,
+              y: 10,
+              duration: 0.4,
+              ease: 'power2.out',
+            },
+            0.78,
+          )
+        }
+      })
+
+      // Subtle image parallax inside its clipped frame (desktop only).
+      mm.add(
+        '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          const isContained = exploration.imageFit !== 'cover'
+          gsap.fromTo(
+            mediaInner,
+            {
+              yPercent: isContained ? -2 : -4,
+              scale: isContained ? 1 : 1.08,
+            },
+            {
+              yPercent: isContained ? 2 : 4,
+              scale: isContained ? 1 : 1.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: article,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            },
+          )
+        },
+      )
+
+      return () => mm.revert()
+    },
+    { scope: articleRef },
+  )
+
   return (
     <article
+      ref={articleRef}
+      data-project
       data-category={exploration.discipline}
       data-case-id={exploration.id}
-      className={`exploration-card group min-h-0 border-b border-outline-variant pb-[clamp(0.35rem,1svh,0.6rem)] last:border-b-0 md:border-0 md:pb-0 grid grid-cols-[3rem_1fr] gap-x-2.5 gap-y-0.5 md:flex md:flex-col md:gap-[clamp(0.35rem,1svh,0.6rem)] ${
-        filtered ? 'md:col-span-2' : ''
+      className={`exploration-card project ${
+        imageOnRight ? 'image-right' : 'image-left'
+      } grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center ${
+        isLast ? '' : 'pb-gutter-xl md:pb-[96px] border-b border-on-surface'
       }`}
     >
+      {/* Placeholder panel (swap for the final artwork when provided) */}
       <div
-        className={`row-start-1 col-start-1 row-span-4 self-start w-12 h-12 md:col-auto md:row-auto md:order-2 md:w-full md:h-auto md:flex-1 md:min-h-0 overflow-hidden border-2 ${exploration.frameClassName} bg-surface-container`}
+        className={`overflow-hidden border-2 ${exploration.frameClassName} bg-surface-container p-gutter-md md:p-gutter-lg ${
+          imageOnRight ? 'lg:col-span-7 lg:order-2' : 'lg:col-span-7'
+        }`}
       >
-        <img
-          src={exploration.image}
-          alt={exploration.imageAlt}
-          className="scene-parallax-image w-full h-full object-cover"
-          loading="lazy"
-        />
-      </div>
-
-      <div className="col-start-2 row-start-1 md:col-auto md:row-auto md:order-1 flex items-center justify-between gap-gutter-sm border-b border-outline-variant/70 pb-0.5 md:pb-gutter-xs shrink-0">
-        <TextReveal
-          as="span"
-          variant="fade"
-          y={8}
-          duration={0.5}
-          className={`font-label text-[10px] md:text-label-sm uppercase px-1 py-0.5 md:px-gutter-sm md:py-gutter-xs ${exploration.tagClassName}`}
+        <div
+          ref={mediaRef}
+          className="project-media overflow-hidden aspect-[16/10] border border-dashed border-outline-variant bg-surface-container-low/60"
         >
-          {exploration.index} · {exploration.category}
-        </TextReveal>
-        {exploration.year ? (
-          <TextReveal
-            as="span"
-            variant="fade"
-            y={8}
-            duration={0.5}
-            delay={0.04}
-            className="font-label text-[10px] md:text-label-sm text-on-surface-variant tabular-nums"
+          <div
+            ref={mediaInnerRef}
+            className={`project-media-inner h-full w-full ${
+              exploration.image
+                ? ''
+                : 'flex flex-col items-center justify-center gap-gutter-md px-gutter-lg text-center'
+            }`}
           >
-            {exploration.year}
-          </TextReveal>
-        ) : null}
+            {exploration.image ? (
+              <img
+                src={exploration.image}
+                alt={exploration.imageAlt}
+                className={`h-full w-full ${
+                  exploration.imageFit === 'cover'
+                    ? 'object-cover'
+                    : 'object-contain'
+                }`}
+                loading="lazy"
+              />
+            ) : (
+              <>
+                <span className="font-display text-display-md text-on-surface/25 tabular-nums">
+                  {exploration.index}
+                </span>
+                <span className="font-label text-label-lg text-on-surface-variant uppercase">
+                  Image placeholder
+                </span>
+                <span className="font-body text-body-sm text-on-surface-variant max-w-xs text-pretty">
+                  {exploration.imageNote}
+                </span>
+              </>
+            )}
+          </div>
+        </div>
       </div>
 
-      <TextReveal
-        as="h3"
-        variant="words"
-        y={14}
-        duration={0.6}
-        stagger={0.05}
-        wordsPerGroup={2}
-        delay={0.05}
-        className="col-start-2 row-start-2 md:col-auto md:row-auto md:order-3 shrink-0 font-headline text-[clamp(0.95rem,2.6svh,1.65rem)] leading-[1.14] text-on-surface text-balance"
+      {/* Editorial copy */}
+      <div
+        className={`flex flex-col gap-gutter-md lg:col-span-5 ${
+          imageOnRight ? 'lg:order-1 lg:pr-gutter-lg' : 'lg:pl-gutter-lg'
+        }`}
       >
-        {exploration.title}
-      </TextReveal>
+        <div className="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <span
+            data-project-meta
+            className={`font-label text-label-sm uppercase px-gutter-sm py-gutter-xs ${exploration.tagClassName}`}
+          >
+            {exploration.index} · {exploration.category}
+          </span>
+          {exploration.year ? (
+            <span
+              data-project-meta
+              className="font-label text-label-sm text-on-surface-variant tabular-nums"
+            >
+              {exploration.year}
+            </span>
+          ) : null}
+        </div>
 
-      <TextReveal
-        as="p"
-        variant="words"
-        y={12}
-        duration={0.5}
-        stagger={0.04}
-        wordsPerGroup={5}
-        delay={0.1}
-        className="col-start-2 row-start-3 md:col-auto md:row-auto md:order-4 font-body text-[10.5px] leading-[1.25] md:text-body-sm md:leading-[1.45] text-on-surface-variant text-pretty"
-      >
-        {exploration.description}
-      </TextReveal>
+        <h3
+          ref={titleRef}
+          className="font-headline text-headline-lg-mobile md:text-headline-lg leading-[1.08] text-on-surface text-balance"
+        >
+          {exploration.title}
+        </h3>
 
-      <div className="col-start-2 row-start-4 md:col-auto md:row-auto md:order-5 flex items-center justify-end md:justify-between gap-gutter-sm pt-0.5 border-t border-outline-variant/70 shrink-0">
-        <span className="hidden md:inline font-label text-label-sm text-on-surface-variant tabular-nums truncate">
-          {exploration.tech}
-        </span>
-        <ExplorationAction
-          exploration={exploration}
-          onOpenCase={onOpenCase}
-        />
-      </div>
-    </article>
-  )
-}
+        <p
+          ref={descriptionRef}
+          className="font-body text-body-lg text-on-surface-variant text-pretty"
+        >
+          {exploration.description}
+        </p>
 
-function IndexExplorationRow({
-  exploration,
-  filtered,
-  onOpenCase,
-}: ExplorationCardProps) {
-  return (
-    <article
-      data-category={exploration.discipline}
-      data-case-id={exploration.id}
-      className={`exploration-card group grid grid-cols-[1fr_auto] md:grid-cols-12 items-center gap-x-gutter-sm gap-y-0.5 md:gap-x-gutter-md md:gap-y-0 py-[clamp(0.35rem,1.2svh,0.65rem)] px-1 border-b border-outline-variant last:border-b-0 transition-colors duration-state-change hover:bg-sky-cerulean/15 ${
-        filtered ? 'md:col-span-2' : 'md:col-span-3'
-      }`}
-    >
-      <TextReveal
-        as="span"
-        variant="fade"
-        y={8}
-        duration={0.5}
-        className={`col-start-1 row-start-1 md:col-auto md:row-auto md:col-span-2 font-label text-[10px] md:text-label-sm uppercase tabular-nums ${exploration.tagClassName}`}
-      >
-        {exploration.index} · {exploration.category}
-      </TextReveal>
-
-      <TextReveal
-        as="h3"
-        variant="fade"
-        y={12}
-        duration={0.55}
-        delay={0.04}
-        className="col-start-1 col-span-2 row-start-2 md:col-auto md:row-auto md:col-span-4 font-headline text-[clamp(0.95rem,2.3svh,1.35rem)] leading-[1.16] text-on-surface text-balance"
-      >
-        {exploration.title}
-      </TextReveal>
-
-      <TextReveal
-        as="p"
-        variant="words"
-        y={10}
-        duration={0.5}
-        stagger={0.035}
-        wordsPerGroup={5}
-        delay={0.06}
-        className="col-start-1 col-span-2 row-start-3 md:col-auto md:row-auto md:col-span-4 font-body text-[10.5px] leading-[1.25] md:text-body-sm md:leading-[1.45] text-on-surface-variant text-pretty"
-      >
-        {exploration.description}
-      </TextReveal>
-
-      <div className="col-start-2 row-start-1 md:col-auto md:row-auto md:col-span-2 flex items-center justify-end">
-        <ExplorationAction
-          exploration={exploration}
-          onOpenCase={onOpenCase}
-        />
+        <div className="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <span className="flex flex-wrap items-center gap-x-gutter-sm font-label text-label-sm text-on-surface-variant tabular-nums">
+            {exploration.tech.split(' · ').map((token, index, tokens) => (
+              <span
+                key={token}
+                data-project-tech
+                className={`inline-flex items-center gap-gutter-sm ${
+                  index < tokens.length - 1
+                    ? "after:content-['·'] after:text-on-surface-variant"
+                    : ''
+                }`}
+              >
+                {token}
+              </span>
+            ))}
+          </span>
+          {exploration.reportUrl ? (
+            <a
+              href={exploration.reportUrl}
+              data-project-action
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`shrink-0 whitespace-nowrap font-label text-label-lg uppercase px-gutter-lg py-gutter-sm transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${exploration.actionClassName}`}
+            >
+              {exploration.actionLabel ?? DEFAULT_ACTION_LABEL}
+            </a>
+          ) : (
+            <button
+              data-project-action
+              type="button"
+              onClick={() => onOpenCase(exploration.id)}
+              aria-haspopup="dialog"
+              className={`shrink-0 whitespace-nowrap font-label text-label-lg uppercase px-gutter-lg py-gutter-sm transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${exploration.actionClassName}`}
+            >
+              {exploration.actionLabel ?? DEFAULT_ACTION_LABEL}
+            </button>
+          )}
+        </div>
       </div>
     </article>
   )
@@ -182,7 +321,6 @@ export default function ExplorationsSection() {
   const [activeCaseId, setActiveCaseId] = useState<string | null>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
-  const filtered = filter !== 'all'
   const visibleExplorations = useMemo(
     () =>
       EXPLORATIONS.filter(
@@ -191,14 +329,16 @@ export default function ExplorationsSection() {
       ),
     [filter],
   )
-  const featured = visibleExplorations.filter(
-    (exploration) => exploration.featured,
-  )
-  const indexRows = visibleExplorations.filter(
-    (exploration) => !exploration.featured,
-  )
   const activeCase =
     EXPLORATIONS.find((exploration) => exploration.id === activeCaseId) ?? null
+
+  // Recalculate scroll trigger positions after filtering changes layout height.
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [filter])
 
   const handleOpenCase = useCallback((id: string) => {
     setActiveCaseId(id)
@@ -243,17 +383,19 @@ export default function ExplorationsSection() {
     <ScenePanel
       id="explorations"
       zIndex={30}
-      className="bg-surface text-on-surface border-b border-on-surface flex flex-col"
+      autoHeight
+      className="bg-surface text-on-surface border-b border-on-surface"
     >
-      <div className="relative flex-1 min-h-0 w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin py-[clamp(0.35rem,1.6svh,1.5rem)] flex flex-col">
-        <div className="shrink-0 flex flex-col gap-[clamp(0.25rem,1svh,0.75rem)] md:flex-row md:items-end md:justify-between md:gap-gutter-lg">
-          <div className="flex flex-col items-start gap-[clamp(0.2rem,0.9svh,0.6rem)]">
+      <div className="relative w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-[112px]">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-gutter-lg mb-gutter-xl md:mb-[72px]">
+          <div className="max-w-2xl flex flex-col items-start gap-gutter-md">
             <TextReveal
               as="span"
               variant="fade"
               y={8}
               duration={0.5}
-              className="font-label text-[10px] md:text-label-lg bg-sky-cerulean text-on-sky-cerulean px-1.5 py-0.5 md:px-gutter-sm md:py-gutter-xs uppercase"
+              className="font-label text-label-lg bg-sky-cerulean text-on-sky-cerulean px-gutter-sm py-gutter-xs uppercase"
             >
               03 / SELECTED EXPLORATIONS
             </TextReveal>
@@ -263,7 +405,7 @@ export default function ExplorationsSection() {
               duration={0.85}
               stagger={0.055}
               delay={0.04}
-              className="font-display text-[clamp(1.15rem,4.2svh,1.5rem)] md:text-[clamp(2rem,5svh,3.25rem)] leading-[1.06] text-on-surface text-balance"
+              className="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance"
             >
               Curated artifacts &amp; case studies
             </TextReveal>
@@ -276,71 +418,70 @@ export default function ExplorationsSection() {
             stagger={0.04}
             wordsPerGroup={4}
             delay={0.1}
-            className="font-body text-[11px] leading-[1.35] md:text-body-md text-on-surface-variant max-w-md text-pretty"
+            className="font-body text-body-lg text-on-surface-variant max-w-sm text-pretty"
           >
-            Hardware, software, and open-ended research.
+            Hardware, software, and open-ended research. Each project is an
+            extended study in craft, systems, and place.
           </TextReveal>
         </div>
 
+        {/* COMPONENT: tabs-horizontal */}
         <div
-          role="tablist"
-          aria-label="Exploration disciplines"
-          className="shrink-0 mt-[clamp(0.2rem,0.8svh,0.6rem)] flex flex-wrap items-center gap-x-[clamp(0.5rem,1.5vw,1.5rem)] border-b border-on-surface"
+          data-component-id="tabs-horizontal"
+          data-component-type="tabs"
+          data-component-variant="horizontal"
+          className="w-full"
         >
-          {DISCIPLINE_TABS.map((tab, index) => {
-            const active = filter === tab.id
-            return (
-              <button
-                key={tab.id}
-                ref={(element) => {
-                  tabRefs.current[index] = element
-                }}
-                type="button"
-                role="tab"
-                id={`exploration-tab-${tab.id}`}
-                aria-selected={active}
-                aria-controls="exploration-grid"
-                tabIndex={active ? 0 : -1}
-                onClick={() => selectTab(tab.id)}
-                onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`font-label text-[10px] md:text-label-lg uppercase whitespace-nowrap py-[clamp(0.2rem,0.7svh,0.5rem)] border-b-2 transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                  active
-                    ? 'border-secondary text-secondary'
-                    : 'border-transparent text-on-surface-variant hover:text-on-surface'
-                }`}
-              >
-                {tab.label}
-              </button>
-            )
-          })}
-        </div>
+          <div
+            role="tablist"
+            aria-label="Exploration disciplines"
+            className="flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-sm border-b border-on-surface mb-gutter-xl md:mb-[80px]"
+          >
+            {DISCIPLINE_TABS.map((tab, index) => {
+              const active = filter === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  ref={(element) => {
+                    tabRefs.current[index] = element
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`exploration-tab-${tab.id}`}
+                  aria-selected={active}
+                  aria-controls="exploration-grid"
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => selectTab(tab.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                  className={`font-label text-label-lg uppercase whitespace-nowrap py-gutter-md border-b-2 transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    active
+                      ? 'border-secondary text-secondary'
+                      : 'border-transparent text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
+          </div>
 
-        <div
-          id="exploration-grid"
-          role="tabpanel"
-          aria-labelledby={`exploration-tab-${filter}`}
-          className={`flex-1 min-h-0 mt-[clamp(0.25rem,1svh,0.75rem)] grid grid-cols-1 content-start gap-x-gutter-sm md:gap-x-gutter-lg gap-y-[clamp(0.25rem,0.9svh,0.75rem)] md:gap-y-[clamp(0.5rem,1.4svh,1rem)] ${
-            filtered
-              ? 'md:grid-cols-2 md:grid-rows-[minmax(0,1fr)_auto]'
-              : 'md:grid-cols-3 md:grid-rows-[minmax(0,1fr)_auto_auto_auto]'
-          }`}
-        >
-          {featured.map((exploration) => (
-            <FeaturedExplorationCard
-              key={exploration.id}
-              exploration={exploration}
-              filtered={filtered}
-              onOpenCase={handleOpenCase}
-            />
-          ))}
-          {indexRows.map((exploration) => (
-            <IndexExplorationRow
-              key={exploration.id}
-              exploration={exploration}
-              filtered={filtered}
-              onOpenCase={handleOpenCase}
-            />
-          ))}
+          {/* Editorial Project Spreads */}
+          <div
+            id="exploration-grid"
+            role="tabpanel"
+            aria-labelledby={`exploration-tab-${filter}`}
+            className="flex flex-col gap-gutter-xl md:gap-[96px]"
+          >
+            {visibleExplorations.map((exploration, index) => (
+              <ExplorationSpread
+                key={exploration.id}
+                exploration={exploration}
+                imageOnRight={index % 2 === 1}
+                isLast={index === visibleExplorations.length - 1}
+                onOpenCase={handleOpenCase}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

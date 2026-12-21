@@ -4,8 +4,8 @@ import TextReveal from './TextReveal'
 const CONTACT_LINKS = [
   {
     label: 'Email',
-    value: 'bibek@chand.np ↗',
-    href: 'mailto:bibek@chand.np',
+    value: 'bibekchand843@gmail.com ↗',
+    href: 'mailto:bibekchand843@gmail.com',
     external: false,
   },
   {
@@ -16,8 +16,8 @@ const CONTACT_LINKS = [
   },
   {
     label: 'LinkedIn',
-    value: '/in/bibekchand ↗',
-    href: 'https://linkedin.com/in/bibekchand',
+    value: 'linkedin.com/in/bibekchand843 ↗',
+    href: 'https://linkedin.com/in/bibekchand843',
     external: true,
   },
 ]

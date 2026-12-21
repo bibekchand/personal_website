@@ -19,6 +19,13 @@ export type Exploration = {
   tech: string
   image: string
   imageAlt: string
+  imageNote: string
+  /** Optional external case-study / report link; replaces the modal trigger. */
+  reportUrl?: string
+  /** Optional custom label for the project action link/button. */
+  actionLabel?: string
+  /** How project artwork fits its 16:10 frame (defaults to contain). */
+  imageFit?: 'cover' | 'contain'
   featured: boolean
   tagClassName: string
   frameClassName: string
@@ -30,184 +37,177 @@ export const DISCIPLINE_TABS: {
   id: ExplorationDiscipline
   label: string
 }[] = [
-  { id: 'all', label: 'All (06)' },
+  { id: 'all', label: 'All (05)' },
   { id: 'hardware', label: 'Hardware & Electronics' },
   { id: 'software', label: 'Software & Systems' },
-  { id: 'research', label: 'Research & Experiments' },
 ]
 
 export const EXPLORATIONS: Exploration[] = [
   {
-    id: 'lora-mesh',
+    id: 'atsrs',
     index: '01',
     discipline: 'hardware',
     category: 'HARDWARE & ELECTRONICS',
-    year: '2025',
-    title: 'Himalayan LoRa Telemetry',
+    title: 'Autonomous Traffic Signal Regulation System (ATSRS)',
     description:
-      'Solar sub-GHz sensor nodes relaying ridgeline microclimate and moisture data without cellular coverage.',
-    tech: 'STM32 · SX1262 · PCB',
-    image: '/images/placeholder_explorations_lora_pcb.svg',
+      'AI-based traffic signal system that adapts signal timing to live traffic conditions, combining real-time vehicle detection, emergency-vehicle classification, and adaptive lane scheduling.',
+    tech: 'RASPBERRY PI 4B · PYTHON · YOLO · RESNET-18 · STREAMLIT',
+    image: '/images/explorations_atsrs.png',
     imageAlt:
-      'Placeholder for a custom indigo and gold LoRa telemetry PCB on Lokta paper',
+      'ATSRS dashboard showing real-time YOLO vehicle detection and density readings across four traffic lanes',
+    imageNote:
+      'ATSRS lane monitoring dashboard with YOLO vehicle detection',
+    reportUrl:
+      'https://drive.google.com/file/d/13Nl1q8Fj_Vp6iFTtuVL4F5hU4OxHR3yE/view?usp=sharing',
     featured: true,
     tagClassName: 'bg-terracotta text-on-terracotta',
     frameClassName: 'border-primary',
     actionClassName:
-      'bg-antique-gold text-on-antique-gold hover:bg-primary hover:text-on-primary px-2 py-0.5 md:px-gutter-md md:py-gutter-xs',
+      'bg-antique-gold text-on-antique-gold hover:bg-primary hover:text-on-primary',
     caseStudy: {
       meta: 'HW-01 · HARDWARE & ELECTRONICS',
       problem:
-        'Rural hillside weather stations frequently lose cellular backhaul during monsoon months, leaving gaps in soil-moisture and rainfall data.',
+        'Urban intersections rely on fixed signal timings that ignore live traffic density, causing avoidable congestion and delaying emergency vehicles.',
       approach:
-        'Designed a 4-layer solar-harvesting PCB pairing an STM32L0 microcontroller with an SX1262 sub-GHz transceiver and multi-hop time-slotted routing.',
+        'Built an AI-based traffic signal system using Raspberry Pi 4B, with YOLO for real-time vehicle detection and counting and a ResNet-18 classifier to identify emergency vehicles such as ambulances and fire trucks.',
       decisions:
-        'Chose 868/915 MHz LoRa over satellite modems to keep bill-of-materials under $28 per node while achieving 14 km line-of-sight hops.',
+        'Designed adaptive scheduling combining weighted traffic density, lane fairness, and emergency-vehicle priority, integrated with Raspberry Pi 4B hardware and a Streamlit monitoring dashboard.',
       outcome:
-        'Three prototype nodes maintained 99.2% packet delivery across a 90-day Kathmandu Valley ridge trial.',
+        'Delivered a working final-year major project that adapts signal timing to live traffic conditions and prioritizes emergency vehicles across monitored lanes.',
     },
   },
   {
-    id: 'devanagari-engine',
+    id: 'er-license-prep',
     index: '02',
     discipline: 'software',
     category: 'SOFTWARE & SYSTEMS',
-    year: '2026',
-    title: 'Devanagari Glyph Engine',
+    title: 'Er. License Prep',
     description:
-      'Browser-native shaping and Bezier interpolation exploring woodblock proportions for Nepali conjuncts.',
-    tech: 'WEBGL · RUST WASM',
-    image: '/images/placeholder_explorations_devanagari_glyphs.svg',
+      'License prep web app for Engineering License exam preparation, letting students choose their engineering discipline and practice syllabus MCQs with KaTeX derivations and study notes.',
+    tech: 'WEB APP · SYLLABUS · MCQ PRACTICE · KATEX',
+    image: '/images/explorations_er_license_prep.png',
     imageAlt:
-      'Placeholder for an algorithmic Devanagari typography study in indigo and sindoor red',
+      'Er. License Prep website showing engineering discipline selection, subjects and syllabus topics',
+    imageNote:
+      'Er. License Prep engineering discipline selection page',
+    reportUrl: 'https://license.chandbibek.com.np',
+    actionLabel: 'Link to the Website →',
     featured: true,
     tagClassName: 'bg-secondary text-on-secondary',
     frameClassName: 'border-secondary',
     actionClassName:
-      'text-secondary hover:text-primary px-0 py-0.5 md:px-0 md:py-0',
+      'bg-secondary text-on-secondary hover:bg-primary hover:text-on-primary',
     caseStudy: {
       meta: 'SW-02 · SOFTWARE & SYSTEMS',
       problem:
-        'Standard web font rasterizers often flatten subtle calligraphic stroke modulation in complex Devanagari conjunct ligatures.',
+        'Engineering License exam candidates need structured access to syllabus topics and practice MCQs across engineering disciplines.',
       approach:
-        'Built a Rust-to-WebAssembly Bezier contour evaluator that interpolates stroke contrast and Shirorekha headline tension in real time.',
+        'Built a web app where users choose their engineering discipline, browse subjects and syllabus topics, and practice MCQs with KaTeX derivations and study notes.',
       decisions:
-        'Used signed-distance-field rendering on WebGL2 so interactive typographic specimens scale smoothly at 60 fps.',
+        'Organized content by engineering discipline, subject, and topic, with search and filtering plus a quick practice entry point.',
       outcome:
-        'Published as an open typographic sandbox used by local Nepali type designers for proportion testing.',
+        'Live at license.chandbibek.com.np as a study companion for Engineering License exam preparation.',
     },
   },
   {
-    id: 'dhaka-polyrhythm',
+    id: 'esp32-voting-machine',
     index: '03',
-    discipline: 'research',
-    category: 'RESEARCH & EXPERIMENTS',
-    year: '2025',
-    title: 'Dhaka Weave Polyrhythm',
+    discipline: 'hardware',
+    category: 'HARDWARE & ELECTRONICS',
+    title: 'ESP32-Based Biometric Electronic Voting Machine',
     description:
-      'Translating Palpali Dhaka warp-and-weft matrices into generative Euclidean synthesizer rhythms.',
-    tech: 'WEBAUDIO · DSP',
-    image: '/images/placeholder_explorations_dhaka_polyrhythm.svg',
+      'Fingerprint-authenticated electronic voting prototype built around an ESP32, with voter verification, vote recording, and a web-based results interface.',
+    tech: 'ESP32 · EMBEDDED C/C++ · FINGERPRINT SENSOR · KICAD',
+    image: '/images/explorations_esp32_voting_machine.jpg',
     imageAlt:
-      'Placeholder for a Dhaka geometric textile swatch beside a printed oscilloscope waveform on Lokta paper',
+      'ESP32-based biometric electronic voting machine prototype with keypad, LCD, push buttons, and buzzer on a workbench',
+    imageNote:
+      'ESP32 biometric electronic voting machine prototype with fingerprint sensor, keypad, and LCD',
+    reportUrl:
+      'https://drive.google.com/file/d/1qSfpCF5MiBEZzaYcZrmmcKoi8GWXgEkU/view?usp=sharing',
     featured: true,
-    tagClassName: 'bg-tertiary text-on-tertiary',
-    frameClassName: 'border-tertiary',
+    tagClassName: 'bg-terracotta text-on-terracotta',
+    frameClassName: 'border-primary',
     actionClassName:
-      'text-tertiary hover:text-primary px-0 py-0.5 md:px-0 md:py-0',
+      'bg-antique-gold text-on-antique-gold hover:bg-primary hover:text-on-primary',
     caseStudy: {
-      meta: 'RES-03 · RESEARCH & EXPERIMENTS',
+      meta: 'HW-03 · HARDWARE & ELECTRONICS',
       problem:
-        'Exploring whether traditional Palpali Dhaka textile diamond symmetries can serve as a musical notation system.',
+        'Traditional voting setups lack reliable voter authentication and transparent, timely result tabulation.',
       approach:
-        'Encoded 16x16 loom draft matrices into WebAudio Euclidean step sequencers where warp threads map to pitch and weft density maps to velocity.',
+        'Built a fingerprint-authenticated electronic voting prototype around an ESP32 microcontroller, integrating a fingerprint sensor, keypad, LCD, push buttons, and buzzer with voter verification and vote recording in Embedded C/C++.',
       decisions:
-        'Kept all synthesis client-side using AudioWorklets for sample-accurate timing without external DAW dependencies.',
+        'Used KiCad for schematic design and added a web-based interface for displaying voting results.',
       outcome:
-        'Exhibited as an interactive browser instrument pairing visual weave patterns with live generative percussion.',
+        'Working minor project prototype demonstrating biometric voter verification, electronic vote recording, and web-based result display.',
     },
   },
   {
-    id: 'fieldnote-ios',
+    id: 'chronelab-website',
     index: '04',
     discipline: 'software',
-    category: 'SOFTWARE',
-    title: 'FieldNote — Offline Voice & Sketch',
+    category: 'SOFTWARE & SYSTEMS',
+    title: 'Chronelab Technology',
     description:
-      'SwiftUI + on-device Whisper iOS notebook for field sketches without cloud dependency.',
-    tech: 'SWIFTUI · CORE ML',
-    image: '',
-    imageAlt: '',
+      'Company website for Chronelab Technology, a software development and outsourcing company based in Dhapakhel, Lalitpur, Nepal, built with React.',
+    tech: 'REACT · WEB · RESPONSIVE DESIGN',
+    image: '/images/explorations_chronelab.png',
+    imageAlt:
+      'Chronelab Technology website homepage with dark theme and hero section',
+    imageNote:
+      'Chronelab Technology website homepage',
+    reportUrl: 'https://chronelab.com',
+    actionLabel: 'Link to the Website →',
+    imageFit: 'contain',
     featured: false,
-    tagClassName: 'text-secondary',
+    tagClassName: 'bg-secondary text-on-secondary',
     frameClassName: 'border-secondary',
     actionClassName:
-      'text-secondary hover:text-primary px-0 py-0 md:px-0 md:py-0',
+      'bg-secondary text-on-secondary hover:bg-primary hover:text-on-primary',
     caseStudy: {
       meta: 'SW-04 · SOFTWARE & SYSTEMS',
       problem:
-        'Cloud-dependent note apps fail in mountain transit or field labs where connectivity is intermittent.',
+        'Chronelab Technology needed a modern web presence to showcase its software development, mobile app, web platform, and agentic AI services.',
       approach:
-        'Built a native SwiftUI iOS app combining Apple Pencil vector ink with quantized on-device speech-to-text.',
+        'Created the company website using React, presenting services, work, team, careers, FAQ, and contact information.',
       decisions:
-        'Stored all notes in an encrypted local SQLite journal with deterministic CRDT sync when Wi-Fi returns.',
+        'Built a responsive, dark-themed marketing site serving clients in Nepal and abroad.',
       outcome:
-        'Daily driver for over 400 personal field notes and circuit sketches with zero cloud lock-in.',
+        'Live at chronelab.com, representing Chronelab Technology as an outsourcing and software development company based in Dhapakhel, Lalitpur, Nepal.',
     },
   },
   {
-    id: 'tactile-synth',
+    id: 'pressone-phonar',
     index: '05',
-    discipline: 'hardware',
-    category: 'HARDWARE',
-    title: 'Brass-Touch Capacitive Resonator',
+    discipline: 'software',
+    category: 'SOFTWARE & SYSTEMS',
+    title: 'PressOne — Phonar App',
     description:
-      'Etched brass & FR4 instrument translating finger pressure into analog filter sweeps.',
-    tech: 'RP2040 · ANALOG DSP',
-    image: '',
-    imageAlt: '',
+      'An AI-assisted IVR navigation app for iOS and Android that lets users search companies, preview phone menus, and reach the right department through Twilio Voice, DTMF, and real-time WebSocket guidance.',
+    tech: 'MOBILE & AI · iOS & ANDROID · TWILIO VOICE · WEBSOCKETS',
+    image: '/images/explorations_pressone.jpg',
+    imageAlt:
+      'PressOne Phonar app banner showing an airline phone menu with the headline Skip the phone tree',
+    imageNote:
+      'PressOne Phonar app banner showing an airline phone menu',
+    reportUrl: 'https://www.phonarcorp.com',
+    actionLabel: 'Link to the Website →',
+    imageFit: 'contain',
     featured: false,
-    tagClassName: 'text-on-surface',
-    frameClassName: 'border-antique-gold',
+    tagClassName: 'bg-secondary text-on-secondary',
+    frameClassName: 'border-secondary',
     actionClassName:
-      'text-secondary hover:text-primary px-0 py-0 md:px-0 md:py-0',
+      'bg-secondary text-on-secondary hover:bg-primary hover:text-on-primary',
     caseStudy: {
-      meta: 'HW-05 · HARDWARE & ELECTRONICS',
-      problem: 'Plastic MIDI controllers lack physical intimacy and tactile feedback.',
-      approach:
-        'Etched exposed ENIG-gold and brass capacitive touch plates directly onto a custom PCB paired with an analog resonant filter.',
-      decisions:
-        'Used an RP2040 PIO state machine to sample capacitance at 2 kHz for expressive micro-pitch bends.',
-      outcome:
-        'Completed three hand-soldered hardware revisions used in ambient sound experiments.',
-    },
-  },
-  {
-    id: 'transit-graph',
-    index: '06',
-    discipline: 'research',
-    category: 'RESEARCH',
-    title: 'Kathmandu Informal Transit Graph',
-    description:
-      'Inferring micro-bus & tempo route topologies from sparse GPS traces and landmarks.',
-    tech: 'GRAPH ML · GEO',
-    image: '',
-    imageAlt: '',
-    featured: false,
-    tagClassName: 'text-tertiary',
-    frameClassName: 'border-tertiary',
-    actionClassName:
-      'text-tertiary hover:text-primary px-0 py-0 md:px-0 md:py-0',
-    caseStudy: {
-      meta: 'RES-06 · RESEARCH & EXPERIMENTS',
+      meta: 'SW-05 · SOFTWARE & SYSTEMS',
       problem:
-        'Micro-bus and electric tempo routes operate on unwritten local knowledge rather than published GTFS feeds.',
+        'Callers waste time navigating complex company phone trees before reaching the right department.',
       approach:
-        'Applied map-matching and hidden Markov inference to sparse volunteer GPS traces to reconstruct stop clusters and turn probabilities.',
+        'Built an AI-assisted IVR navigation app for iOS and Android that lets users search companies, preview phone menus, and reach the right department using Twilio Voice, DTMF, and real-time WebSocket guidance.',
       decisions:
-        'Represented intersections as probabilistic landmark graphs rather than rigid timetable edges.',
+        'Combined mobile development with AI-assisted call navigation, real-time WebSocket guidance, and Twilio Voice and DTMF integration.',
       outcome:
-        'Generated a clean, queryable route graph covering 18 major valley corridors.',
+        'Shipped PressOne Phonar as an iOS and Android app for navigating company phone systems.',
     },
   },
 ]

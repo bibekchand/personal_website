@@ -1,5 +1,7 @@
 import { Outlet } from 'react-router'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
+import { ClickTidbits } from './ClickTidbits'
+import { CustomCursor } from './CustomCursor'
 import FooterColophon from './FooterColophon'
 import Header from './Header'
 
@@ -13,6 +15,8 @@ export default function AppLayout() {
         <Outlet />
       </main>
       <FooterColophon />
+      <ClickTidbits />
+      <CustomCursor />
     </div>
   )
 }
