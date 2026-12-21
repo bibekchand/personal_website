@@ -16,7 +16,7 @@ const CONTACT_LINKS = [
   },
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/in/bibekchand843 ↗',
+    value: 'bibekchand843 ↗',
     href: 'https://linkedin.com/in/bibekchand843',
     external: true,
   },
