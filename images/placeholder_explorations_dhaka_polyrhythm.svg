@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder image for the Dhaka Weave Polyrhythm textile and waveform study">
+  <defs>
+    <pattern id="dhaka-weave" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#FAF3E3"/>
+      <path d="M32 2 62 32 32 62 2 32Z" fill="none" stroke="#2A6B47" stroke-width="6"/>
+      <path d="M32 18 46 32 32 46 18 32Z" fill="#D92B4B"/>
+      <circle cx="32" cy="32" r="5" fill="#EBB83D"/>
+      <path d="M0 0h8v8H0zM56 0h8v8h-8zM0 56h8v8H0zM56 56h8v8h-8z" fill="#1D3E8A"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#FAF3E3"/>
+  <rect x="44" y="44" width="340" height="360" fill="url(#dhaka-weave)" stroke="#2A6B47" stroke-width="4"/>
+  <rect x="416" y="44" width="340" height="360" fill="#1C160C"/>
+  <path d="M436 224h20l14-90 18 180 18-140 20 110 22-150 22 170 22-120 20 100 22-80 18 60 20-30 22 20h16" fill="none" stroke="#7CC9E8" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#EBB83D">
+    <rect x="436" y="108" width="6" height="22"/><rect x="476" y="108" width="6" height="22"/><rect x="516" y="108" width="6" height="22"/><rect x="556" y="108" width="6" height="22"/><rect x="596" y="108" width="6" height="22"/><rect x="636" y="108" width="6" height="22"/><rect x="676" y="108" width="6" height="22"/><rect x="716" y="108" width="6" height="22"/>
+  </g>
+  <path d="M44 446h712" stroke="#2A6B47" stroke-width="3"/>
+  <text x="400" y="498" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="20" letter-spacing="2" fill="#1C160C">PLACEHOLDER · DHAKA WEAVE POLYRHYTHM</text>
+  <text x="400" y="528" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="13" letter-spacing="1.5" fill="#7A6F5D">REPLACE WITH /images/explorations_dhaka_polyrhythm.jpg</text>
+</svg>

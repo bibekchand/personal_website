@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" role="img" aria-label="Placeholder for the handwritten Bibek Chand signature">
+  <rect width="480" height="120" fill="#FFFFFF"/>
+  <text x="240" y="66" text-anchor="middle" font-family="'Baskervville', Georgia, 'Times New Roman', serif" font-style="italic" font-size="56" fill="#1C160C">Bibek Chand</text>
+  <path d="M78 82c70 12 184 10 314-6" fill="none" stroke="#1C160C" stroke-width="2" stroke-linecap="round"/>
+  <text x="240" y="108" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="10" letter-spacing="2" fill="#7A6F5D">PLACEHOLDER SIGNATURE · REPLACE WITH /images/bibek_chand_signature.jpg</text>
+</svg>

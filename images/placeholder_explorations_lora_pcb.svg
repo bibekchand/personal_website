@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder image for the Himalayan LoRa Telemetry PCB photograph">
+  <defs>
+    <pattern id="lora-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#EBB83D" stroke-opacity=".28" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#1D3E8A"/>
+  <rect width="800" height="500" fill="url(#lora-grid)"/>
+  <rect x="44" y="44" width="712" height="412" fill="none" stroke="#EBB83D" stroke-width="4"/>
+  <g fill="none" stroke="#EBB83D" stroke-width="3" stroke-linecap="square">
+    <rect x="160" y="190" width="220" height="150" rx="4" fill="#102536"/>
+    <path d="M160 230h40M160 270h40M160 310h40M340 230h40M340 270h40M340 310h40"/>
+    <path d="M420 265h70a50 50 0 1 1 0 0" transform="translate(0 0)"/>
+  </g>
+  <g fill="#D92B4B">
+    <circle cx="485" cy="220" r="9"/>
+    <circle cx="485" cy="310" r="9"/>
+    <circle cx="565" cy="265" r="9"/>
+  </g>
+  <path d="M270 120c-30-40 30-70 0-110M270 450c-30-40 30-70 0-110" fill="none" stroke="#7CC9E8" stroke-width="4"/>
+  <rect x="250" y="360" width="500" height="96" fill="#FAF3E3"/>
+  <text x="500" y="402" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="22" letter-spacing="2" fill="#1C160C">PLACEHOLDER · LORA TELEMETRY PCB</text>
+  <text x="500" y="432" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="14" letter-spacing="2" fill="#7A6F5D">REPLACE WITH /images/explorations_lora_pcb.jpg</text>
+</svg>
