@@ -249,7 +249,7 @@ export default function GallerySection() {
               delay={0.04}
               className="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance"
             >
-              Glimpses of us
+              Glimpse of us
             </TextReveal>
           </div>
           <TextReveal
