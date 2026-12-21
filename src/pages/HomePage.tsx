@@ -58,7 +58,7 @@ export default function HomePage() {
                             className="font-devanagari text-body-md text-secondary font-medium"
                             lang="ne"
                         >
-                            अन्तर्द्वन्द्व र अन्वेषण
+                            प्रस्तावना
                         </TextReveal>
                     </div>
 
@@ -73,7 +73,7 @@ export default function HomePage() {
                                         className="font-label text-label-sm text-secondary uppercase tracking-widest"
                                         style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
                                     >
-                                        KATHMANDU
+                                        BARDIYA
                                     </span>
                                     <span className="w-1 flex-1 bg-antique-gold my-gutter-md" aria-hidden="true" />
                                     <span
